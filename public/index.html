@@ -94,12 +94,26 @@ header {
   display: grid;
   place-items: center;
   border-radius: 15px;
-  background: linear-gradient(145deg,#1687ff,#0755c9);
-  color: white;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  box-shadow: 0 5px 25px rgba(10,132,255,.25);
+  position: relative;
+  overflow: hidden;
+  background: #0d0d0f;
+  border: 1px solid rgba(255,255,255,.09);
+  box-shadow: 0 5px 25px rgba(10,132,255,.2), inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+.logo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border-top: 1px solid rgba(255,255,255,.38);
+  pointer-events: none;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  display: block;
 }
 
 h1 {
@@ -781,7 +795,20 @@ footer {
 
 <header>
   <div class="brand">
-    <div class="logo">J+B</div>
+    <div class="logo" aria-label="JEE and BITSAT Hub">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="logoGradient" x1="4" y1="8" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0A84FF"/>
+            <stop offset="1" stop-color="#30D158"/>
+          </linearGradient>
+        </defs>
+        <path d="M6 20C9 10 17 6 24 8c7 2 10 9 8 16-2 7-9 10-16 8C9 30 5 25 6 20Z" fill="none" stroke="url(#logoGradient)" stroke-width="1.45" stroke-linecap="round"/>
+        <path d="M34 20C31 30 23 34 16 32 9 30 6 23 8 16c2-7 9-10 16-8 7 2 11 7 10 12Z" fill="none" stroke="url(#logoGradient)" stroke-width="1.45" stroke-linecap="round" opacity=".9"/>
+        <path d="M12 12 28 28M28 12 12 28" fill="none" stroke="url(#logoGradient)" stroke-width="1.15" stroke-linecap="round" opacity=".82"/>
+        <path d="M20 11v18M11 20h18" fill="none" stroke="rgba(255,255,255,.72)" stroke-width=".8" stroke-linecap="round" opacity=".65"/>
+      </svg>
+    </div>
     <div>
       <h1>Syllabus Tracker</h1>
       <div class="subtitle">Class 11 + 12 &nbsp;·&nbsp; JEE Main + BITSAT</div>
@@ -1124,7 +1151,8 @@ function getStats(entries){
   return {
     done,
     total,
-    percent:total?Math.round(done/total*100):0
+    percentValue:total?(done/total*100):0,
+    percent:total?(done/total*100).toFixed(2):"0.00"
   };
 }
 
@@ -1139,7 +1167,7 @@ function updateDashboard(){
     `${overall.done} / ${overall.total} tasks`;
 
   document.getElementById("overallBar").style.width=
-    overall.percent+"%";
+    overall.percentValue+"%";
 
   document.getElementById("remainingCount").textContent=
     `${overall.total-overall.done} remaining`;
@@ -1163,7 +1191,7 @@ function updateDashboard(){
         <span class="percent">${stats.percent}%</span>
       </div>
       <div class="mini-track">
-        <div class="mini-fill" style="width:${stats.percent}%"></div>
+        <div class="mini-fill" style="width:${stats.percentValue}%"></div>
       </div>
       <div class="progress-detail">
         ${stats.done} / ${stats.total} tasks
