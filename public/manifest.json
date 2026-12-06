@@ -1,0 +1,14 @@
+{
+  "name": "JEE & BITSAT Syllabus Tracker",
+  "short_name": "Syllabus Tracker",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "description": "Offline-first JEE Main and BITSAT syllabus tracker and formula book.",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,1883 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Syllabus Tracker — JEE & BITSAT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: rgba(28, 28, 30, 0.72);
+  --surface-solid: #1c1c1e;
+  --surface-hover: rgba(44, 44, 46, 0.85);
+  --border: rgba(255,255,255,0.1);
+  --border-strong: rgba(255,255,255,0.16);
+  --text: #f5f5f7;
+  --secondary: #98989d;
+  --tertiary: #636366;
+  --blue: #0A84FF;
+  --blue-soft: rgba(10,132,255,0.15);
+  --green: #30D158;
+  --amber: #FFB340;
+  --purple: #BF5AF2;
+  --radius: 20px;
+  --shadow: 0 12px 45px rgba(0,0,0,.25);
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(10,132,255,.12), transparent 50%),
+    radial-gradient(ellipse at 100% 40%, rgba(48,209,88,.035), transparent 40%),
+    #000;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "SF Pro Text", sans-serif;
+  font-size: 14px;
+  letter-spacing: -.15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1480px;
+  margin: auto;
+  padding: 48px 48px 70px;
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 42px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#1687ff,#0755c9);
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  box-shadow: 0 5px 25px rgba(10,132,255,.25);
+}
+
+h1 {
+  font-size: 25px;
+  line-height: 1.15;
+  margin: 0;
+  font-weight: 720;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  color: var(--secondary);
+  font-size: 12px;
+  margin-top: 5px;
+  letter-spacing: .1px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform .35s var(--ease),
+    background .25s ease, border-color .25s ease;
+}
+
+.btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(.96);
+}
+
+.btn.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+  box-shadow: 0 3px 15px rgba(10,132,255,.18);
+}
+
+.btn.primary:hover {
+  background: #2994ff;
+}
+
+/* GLASS PANELS */
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+}
+
+/* OVERALL PROGRESS */
+
+.overview {
+  padding: 30px 32px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.overview::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 200px;
+  right: -100px;
+  top: -130px;
+  background: rgba(10,132,255,.13);
+  filter: blur(65px);
+  pointer-events: none;
+}
+
+.overview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.35px;
+}
+
+.total-number {
+  font-size: 38px;
+  font-weight: 750;
+  letter-spacing: -2px;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 7px;
+  background: rgba(255,255,255,.09);
+  border-radius: 100px;
+  overflow: hidden;
+  margin: 22px 0 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#0A84FF,#30D158);
+  border-radius: 100px;
+  box-shadow: 0 0 12px rgba(10,132,255,.4);
+  transition: width .7s var(--ease);
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--secondary);
+  font-size: 11px;
+}
+
+/* SUBJECT PROGRESS */
+
+.subject-progress {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.progress-card {
+  padding: 17px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: transform .35s var(--ease),
+    border-color .25s ease, background .25s ease;
+}
+
+.progress-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,.2);
+  background: var(--surface-hover);
+}
+
+.progress-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 13px;
+}
+
+.progress-card strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.percent {
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-track {
+  height: 4px;
+  background: rgba(255,255,255,.09);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.mini-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 100px;
+  box-shadow: 0 0 8px rgba(48,209,88,.35);
+  transition: width .6s var(--ease);
+}
+
+.progress-detail {
+  font-size: 10px;
+  color: var(--secondary);
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* TOOLBAR */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.filters {
+  display: inline-flex;
+  gap: 3px;
+  padding: 4px;
+  background: rgba(28,28,30,.85);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.filter {
+  border: none;
+  background: transparent;
+  color: var(--secondary);
+  padding: 9px 17px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 650;
+  transition: background .3s var(--ease),
+    color .2s ease, transform .2s ease;
+}
+
+.filter:hover {
+  color: white;
+}
+
+.filter:active {
+  transform: scale(.95);
+}
+
+.filter.active {
+  background: #3a3a3c;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+
+.search {
+  width: 250px;
+  max-width: 100%;
+  background: rgba(28,28,30,.8);
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 100px;
+  padding: 11px 17px;
+  outline: none;
+  font-size: 12px;
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.search::placeholder {
+  color: var(--tertiary);
+}
+
+.search:focus {
+  border-color: var(--blue);
+  background: #1c1c1e;
+}
+
+/* SUBJECT HEADINGS */
+
+.subject-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 42px 0 16px;
+  gap: 10px;
+}
+
+.subject-heading h2 {
+  font-size: 21px;
+  margin: 0;
+  letter-spacing: -.7px;
+  font-weight: 720;
+}
+
+.subject-heading > span {
+  font-size: 11px;
+  color: var(--secondary);
+}
+
+.subject-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-right: 11px;
+  font-size: 16px;
+  vertical-align: middle;
+}
+
+.class-section {
+  margin-bottom: 24px;
+}
+
+.class-heading {
+  color: var(--secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  margin: 23px 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.class-heading::after {
+  content: "";
+  height: 1px;
+  background: rgba(255,255,255,.1);
+  flex: 1;
+}
+
+/* TABLE */
+
+.table-wrap {
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  overflow-x: auto;
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 30px rgba(0,0,0,.16);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+thead {
+  background: rgba(255,255,255,.035);
+}
+
+th {
+  color: var(--secondary);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .25px;
+  padding: 16px 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+th:first-child {
+  text-align: left;
+  padding-left: 22px;
+  width: 33%;
+}
+
+td {
+  padding: 13px 10px;
+  border-top: 1px solid rgba(255,255,255,.055);
+  text-align: center;
+  font-size: 12px;
+  transition: background .2s ease;
+}
+
+td:first-child {
+  text-align: left;
+  padding-left: 22px;
+}
+
+tbody tr {
+  transition: background .2s ease;
+}
+
+tbody tr:hover {
+  background: rgba(255,255,255,.035);
+}
+
+.chapter-name {
+  font-weight: 570;
+  color: #e8e8ed;
+  letter-spacing: -.15px;
+  transition: color .2s ease;
+}
+
+.chapter-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+/* BITSAT BADGE */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(
+    100deg,
+    rgba(255,179,64,.11),
+    rgba(10,132,255,.10)
+  );
+  color: #e6b968;
+  border: 1px solid rgba(255,190,90,.2);
+  border-radius: 100px;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 4px 9px;
+  letter-spacing: .35px;
+  white-space: nowrap;
+}
+
+/* CUSTOM CHECKBOXES */
+
+.checkbox-cell {
+  width: 100px;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid rgba(255,255,255,.25);
+  border-radius: 6px;
+  background: rgba(255,255,255,.035);
+  cursor: pointer;
+  vertical-align: middle;
+  position: relative;
+  transition: background .22s var(--ease),
+    border-color .22s ease, transform .2s var(--ease),
+    box-shadow .2s ease;
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--blue);
+  transform: scale(1.08);
+}
+
+input[type="checkbox"]:active {
+  transform: scale(.9);
+}
+
+input[type="checkbox"]:checked {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 10px rgba(48,209,88,.2);
+}
+
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid #003b19;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.completed-row .chapter-name {
+  color: #a2b9a9;
+}
+
+/* EMPTY STATE */
+
+.subject-empty {
+  text-align: center;
+  color: var(--secondary);
+  padding: 35px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 55px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.09);
+  color: var(--tertiary);
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* TOAST */
+
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: rgba(40,40,42,.92);
+  border: 1px solid rgba(48,209,88,.3);
+  color: var(--green);
+  padding: 13px 19px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 30px rgba(0,0,0,.35);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: .3s var(--ease);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+  .subject-progress {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  .container {
+    padding: 35px 25px 55px;
+  }
+}
+
+@media(max-width:650px) {
+  .container {
+    padding: 25px 15px 45px;
+  }
+
+  header {
+    align-items: flex-start;
+    margin-bottom: 30px;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions .btn {
+    flex: 1;
+    padding: 10px 8px;
+  }
+
+  .subject-progress {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
+  }
+
+  .overview {
+    padding: 22px 19px;
+  }
+
+  .total-number {
+    font-size: 31px;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+
+  .filters {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filter {
+    flex: 1;
+    padding: 9px 5px;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .subject-heading h2 {
+    font-size: 18px;
+  }
+
+  .subject-heading {
+    margin-top: 34px;
+  }
+
+  footer {
+    flex-direction: column;
+  }
+
+  .toast {
+    left: 15px;
+    right: 15px;
+    bottom: 18px;
+    text-align: center;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* FORMULA BOOK — additive styles; original tracker styles are unchanged */
+.view-switcher{display:flex;gap:4px;padding:4px;border:1px solid var(--border);border-radius:100px;background:rgba(28,28,30,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.view-tab{border:0;background:transparent;color:var(--secondary);padding:10px 15px;border-radius:100px;font-size:11px;font-weight:700;white-space:nowrap}
+.view-tab.active{background:var(--blue);color:#fff;box-shadow:0 3px 15px rgba(10,132,255,.2)}
+.formula-view{min-height:55vh}
+.formula-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 28px}
+.formula-filters{display:flex;gap:4px;padding:4px;border:1px solid var(--border);border-radius:100px;background:rgba(28,28,30,.82);flex-wrap:wrap}
+.formula-filter{border:0;background:transparent;color:var(--secondary);padding:9px 14px;border-radius:100px;font-size:11px;font-weight:650}
+.formula-filter.active{background:var(--blue);color:white}
+.formula-select,.formula-input,.formula-textarea{background:#1c1c1e;color:var(--text);border:1px solid var(--border);border-radius:13px;padding:11px 13px;outline:none;min-width:180px}
+.formula-select:focus,.formula-input:focus,.formula-textarea:focus{border-color:var(--blue)}
+.formula-group{margin:30px 0}
+.formula-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}
+.formula-group-head h2{font-size:19px;margin:0;letter-spacing:-.5px}
+.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.formula-card{padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--surface);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 28px rgba(0,0,0,.14);min-width:0}
+.formula-card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.formula-title{font-weight:700;font-size:14px;line-height:1.4}
+.formula-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.formula-chip{font-size:9px;font-weight:700;color:#b7d9ff;background:var(--blue-soft);border:1px solid rgba(10,132,255,.22);padding:4px 8px;border-radius:100px}
+.formula-equation{margin:15px 0 10px;padding:17px 12px;border-radius:13px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.07);overflow-x:auto;text-align:center;font-size:17px;min-height:58px;display:flex;align-items:center;justify-content:center}
+.formula-equation .katex{font-size:1.12em}
+.formula-note{font-size:11px;color:var(--secondary);line-height:1.55}
+.formula-delete{border:1px solid var(--border);background:transparent;color:var(--secondary);border-radius:10px;padding:6px 9px;font-size:11px}
+.formula-delete:hover{color:#ff6961;border-color:rgba(255,105,97,.4)}
+.formula-empty{padding:35px;text-align:center;color:var(--secondary);border:1px solid var(--border);border-radius:17px;background:var(--surface)}
+.modal-backdrop{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.formula-modal{width:min(620px,100%);max-height:90vh;overflow:auto;padding:24px;border:1px solid var(--border-strong);border-radius:22px;background:#1c1c1e;box-shadow:0 20px 70px rgba(0,0,0,.55)}
+.formula-modal h2{margin:0 0 18px;font-size:20px}
+.formula-field{display:grid;gap:7px;margin:13px 0}
+.formula-field label{font-size:11px;color:var(--secondary);font-weight:700}
+.formula-field input,.formula-field select,.formula-field textarea{width:100%;background:#111113;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;outline:none}
+.formula-field textarea{min-height:82px;resize:vertical}
+.formula-preview{min-height:72px;display:flex;align-items:center;justify-content:center;overflow:auto;padding:14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);text-align:center}
+.formula-modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+@media(max-width:760px){.view-switcher{order:3;width:100%}.view-tab{flex:1;padding:10px 8px}.formula-grid{grid-template-columns:1fr}.formula-toolbar{align-items:stretch}.formula-filters{justify-content:center}.formula-filter{flex:1;padding:9px 8px}.formula-select{width:100%}}
+
+
+/* CLOUD SYNC â€” additive styles; existing tracker styles are unchanged */
+.cloud-sync-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sync-pin{width:128px;background:rgba(28,28,30,.8);border:1px solid var(--border);color:white;border-radius:100px;padding:10px 12px;outline:none;font-size:11px}
+.sync-pin:focus{border-color:var(--blue);background:#1c1c1e}
+.cloud-status{font-size:10px;color:var(--secondary);white-space:nowrap;padding:8px 11px;border:1px solid var(--border);border-radius:100px;background:rgba(28,28,30,.7)}
+.cloud-status.synced{color:var(--green);border-color:rgba(48,209,88,.25)}
+.cloud-status.waking{color:var(--amber);border-color:rgba(255,179,64,.25)}
+@media(max-width:650px){.cloud-sync-controls{width:100%}.sync-pin{flex:1;min-width:0}.cloud-status{flex:1;text-align:center}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">
+    <div class="logo">J+B</div>
+    <div>
+      <h1>Syllabus Tracker</h1>
+      <div class="subtitle">Class 11 + 12 &nbsp;·&nbsp; JEE Main + BITSAT</div>
+    </div>
+  </div>
+
+  <nav class="view-switcher" aria-label="Main views">
+    <button class="view-tab active" data-view="tracker">📋 Syllabus Tracker</button>
+    <button class="view-tab" data-view="formulas">📘 Formula Book</button>
+  </nav>
+  <div class="header-actions">
+    <button class="btn" id="exportBtn">↓ Export JSON</button>
+    <button class="btn" id="importBtn">↑ Import JSON</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <button class="btn primary" id="resetBtn">Reset Progress</button>
+  </div>
+
+  <div class="cloud-sync-controls" aria-label="Cloud sync controls">
+    <input id="syncPinInput" class="sync-pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Sync Key (optional)" aria-label="Sync Key">
+    <button class="btn" id="syncBtn" type="button">☁ Sync</button>
+    <span id="syncStatus" class="cloud-status" role="status">⚪ Offline Safe Mode</span>
+  </div>
+</header>
+
+<div id="trackerView">
+<section class="overview glass">
+  <div class="overview-top">
+    <div>
+      <div class="section-title">Overall completion</div>
+      <div class="subtitle">Your entire JEE + BITSAT preparation</div>
+    </div>
+    <div style="text-align:right">
+      <div class="total-number" id="overallPercent">0%</div>
+      <div class="subtitle" id="overallCount">0 / 0 tasks</div>
+    </div>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="overallBar"></div>
+  </div>
+
+  <div class="progress-labels">
+    <span>Every completed task moves you forward.</span>
+    <span id="remainingCount">0 remaining</span>
+  </div>
+</section>
+
+<div class="subject-progress" id="subjectProgress"></div>
+
+<div class="toolbar">
+  <div class="filters">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="11">Class 11</button>
+    <button class="filter" data-filter="12">Class 12</button>
+    <button class="filter" data-filter="extra">BITSAT Extra</button>
+  </div>
+
+  <input
+    class="search"
+    id="searchInput"
+    placeholder="⌕  Search chapters..."
+    aria-label="Search chapters"
+  >
+</div>
+
+<main id="syllabus"></main>
+
+<footer>
+  <span>Progress automatically saved on this device.</span>
+  <span>5 tasks per chapter · JEE + BITSAT preparation</span>
+</footer>
+</div><!-- /trackerView -->
+
+<section id="formulaView" class="formula-view" hidden>
+  <div class="formula-toolbar">
+    <div class="formula-filters">
+      <button class="formula-filter active" data-subject="All Subjects">All Subjects</button>
+      <button class="formula-filter" data-subject="Physics">Physics</button>
+      <button class="formula-filter" data-subject="Chemistry">Chemistry</button>
+      <button class="formula-filter" data-subject="Mathematics">Mathematics</button>
+    </div>
+    <input id="formulaSearch" class="search" placeholder="⌕  Search formulas..." aria-label="Search formulas">
+    <select id="formulaChapterFilter" class="formula-select"><option value="">All chapters</option></select>
+    <button class="btn primary" id="addFormulaBtn">＋ Add Formula</button>
+  </div>
+  <div class="subtitle" style="margin:-12px 0 18px">High-yield BITSAT formula and reaction reference; the same core concepts support JEE Main.</div>
+  <div id="formulaList"></div>
+</section>
+
+</div>
+
+<div class="toast" id="toast">Progress saved!</div>
+
+<script>
+const syllabus = {
+  Physics: {
+    icon:"⚡",
+    chapters:[
+      ["11","Units and Measurements"],
+      ["11","Mathematical Tools"],
+      ["11","Vectors",true],
+      ["11","Motion in a Straight Line"],
+      ["11","Motion in a Plane"],
+      ["11","Laws of Motion"],
+      ["11","Work, Energy and Power"],
+      ["11","System of Particles and Centre of Mass"],
+      ["11","Rotational Motion"],
+      ["11","Gravitation"],
+      ["11","Mechanical Properties of Solids"],
+      ["11","Mechanical Properties of Fluids"],
+      ["11","Thermal Properties of Matter"],
+      ["11","Thermodynamics"],
+      ["11","Kinetic Theory of Gases"],
+      ["11","Oscillations"],
+      ["11","Waves"],
+      ["12","Electric Charges and Fields"],
+      ["12","Electrostatic Potential and Capacitance"],
+      ["12","Current Electricity"],
+      ["12","Moving Charges and Magnetism"],
+      ["12","Magnetism and Matter"],
+      ["12","Electromagnetic Induction"],
+      ["12","Alternating Current"],
+      ["12","Electromagnetic Waves"],
+      ["12","Ray Optics and Optical Instruments"],
+      ["12","Wave Optics"],
+      ["12","Dual Nature of Radiation and Matter"],
+      ["12","Atoms"],
+      ["12","Nuclei"],
+      ["12","Semiconductor Electronics"],
+      ["12","Communication Systems",true],
+      ["12","Experimental Skills"]
+    ]
+  },
+
+  Chemistry:{
+    icon:"🧪",
+    chapters:[
+      ["11","Some Basic Concepts of Chemistry"],
+      ["11","Structure of Atom"],
+      ["11","Classification of Elements and Periodicity"],
+      ["11","Chemical Bonding and Molecular Structure"],
+      ["11","Chemical Thermodynamics"],
+      ["11","Equilibrium"],
+      ["11","Redox Reactions"],
+      ["11","Organic Chemistry: Basic Principles and Techniques"],
+      ["11","Hydrocarbons"],
+      ["11","States of Matter",true],
+      ["11","Hydrogen",true],
+      ["11","The s-Block Elements",true],
+      ["11","Environmental Chemistry",true],
+      ["11","Chemistry of Everyday Life",true],
+      ["12","The Solid State",true],
+      ["12","Solutions"],
+      ["12","Electrochemistry"],
+      ["12","Chemical Kinetics"],
+      ["12","Surface Chemistry",true],
+      ["12","General Principles and Processes of Isolation of Metals",true],
+      ["12","The p-Block Elements"],
+      ["12","The d- and f-Block Elements"],
+      ["12","Coordination Compounds"],
+      ["12","Haloalkanes and Haloarenes"],
+      ["12","Alcohols, Phenols and Ethers"],
+      ["12","Aldehydes, Ketones and Carboxylic Acids"],
+      ["12","Amines"],
+      ["12","Biomolecules"],
+      ["12","Polymers",true],
+      ["12","Chemistry in Everyday Life",true],
+      ["12","Principles Related to Practical Chemistry"]
+    ]
+  },
+
+  Mathematics:{
+    icon:"📐",
+    chapters:[
+      ["11","Sets"],
+      ["11","Relations and Functions"],
+      ["11","Trigonometric Functions"],
+      ["11","Complex Numbers"],
+      ["11","Quadratic Equations"],
+      ["11","Linear Inequalities"],
+      ["11","Permutations and Combinations"],
+      ["11","Binomial Theorem"],
+      ["11","Sequences and Series"],
+      ["11","Straight Lines"],
+      ["11","Conic Sections"],
+      ["11","Introduction to Three-Dimensional Geometry"],
+      ["11","Limits and Derivatives"],
+      ["11","Statistics"],
+      ["11","Probability"],
+      ["11","Mathematical Induction",true],
+      ["11","Mathematical Reasoning",true],
+      ["12","Relations and Functions"],
+      ["12","Inverse Trigonometric Functions"],
+      ["12","Matrices"],
+      ["12","Determinants"],
+      ["12","Continuity and Differentiability"],
+      ["12","Applications of Derivatives"],
+      ["12","Integrals"],
+      ["12","Applications of Integrals"],
+      ["12","Differential Equations"],
+      ["12","Vector Algebra"],
+      ["12","Three-Dimensional Geometry"],
+      ["12","Planes in Three-Dimensional Geometry",true],
+      ["12","Probability"],
+      ["12","Linear Programming",true]
+    ]
+  },
+
+  "English Proficiency":{
+    icon:"📖",
+    chapters:[
+      ["B","Grammar and Usage"],
+      ["B","Determiners, Prepositions and Modals"],
+      ["B","Agreement, Tenses and Parallel Construction"],
+      ["B","Active and Passive Voice"],
+      ["B","Question Tags and Relative Clauses"],
+      ["B","Vocabulary and Word Formation"],
+      ["B","Synonyms and Antonyms"],
+      ["B","Idioms, Phrasal Verbs and Collocations"],
+      ["B","Analogies and Homophones"],
+      ["B","Reading Comprehension"],
+      ["B","Contextual Vocabulary and Cloze Tests"],
+      ["B","Paragraph Organization"],
+      ["B","Sentence Rearrangement and Composition"]
+    ]
+  },
+
+  "Logical Reasoning":{
+    icon:"🧠",
+    chapters:[
+      ["B","Verbal Reasoning"],
+      ["B","Non-Verbal Reasoning"],
+      ["B","Analogy and Classification"],
+      ["B","Number and Letter Series"],
+      ["B","Coding and Decoding"],
+      ["B","Logical Sequences"],
+      ["B","Blood Relations"],
+      ["B","Direction Sense"],
+      ["B","Ranking and Ordering"],
+      ["B","Venn Diagrams"],
+      ["B","Syllogisms"],
+      ["B","Statement and Conclusion"],
+      ["B","Data Sufficiency"],
+      ["B","Figure and Pattern Recognition"],
+      ["B","Missing Figures and Visual Reasoning"]
+    ]
+  }
+};
+
+const tasks = [
+  "One Shot",
+  "Ex 1",
+  "4A",
+  "4B",
+  "PYQs + DPPs (12th)"
+];
+
+const STORAGE_KEY = "jee_bitsat_syllabus_tracker_v1";
+
+let progress = loadProgress();
+let currentFilter = "all";
+let searchTerm = "";
+
+function loadProgress(){
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : {};
+  }catch(error){
+    return {};
+  }
+}
+
+function saveProgress(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+  }catch(error){
+    showToast("Unable to save. Check browser storage.");
+  }
+}
+
+function getKey(subject,cls,chapter){
+  return `${subject}|||${cls}|||${chapter}`;
+}
+
+function getChapterProgress(subject,cls,chapter){
+  const key = getKey(subject,cls,chapter);
+  const stored = progress[key];
+
+  if(!Array.isArray(stored) || stored.length !== 5){
+    return [false,false,false,false,false];
+  }
+
+  return stored.map(value=>value===true);
+}
+
+function getAllEntries(){
+  const entries=[];
+
+  Object.entries(syllabus).forEach(([subject,data])=>{
+    data.chapters.forEach(([cls,name,extra])=>{
+      entries.push({
+        subject,
+        cls,
+        name,
+        extra:!!extra
+      });
+    });
+  });
+
+  return entries;
+}
+
+function isVisible(chapter){
+  if(currentFilter==="11" && chapter.cls!=="11") return false;
+  if(currentFilter==="12" && chapter.cls!=="12") return false;
+  if(currentFilter==="extra" && !chapter.extra) return false;
+
+  if(searchTerm && !(
+    chapter.name.toLowerCase().includes(searchTerm) ||
+    chapter.subject.toLowerCase().includes(searchTerm)
+  )){
+    return false;
+  }
+
+  return true;
+}
+
+function getStats(entries){
+  let done=0;
+  const total=entries.length*5;
+
+  entries.forEach(entry=>{
+    done+=getChapterProgress(
+      entry.subject,
+      entry.cls,
+      entry.name
+    ).filter(Boolean).length;
+  });
+
+  return {
+    done,
+    total,
+    percent:total?Math.round(done/total*100):0
+  };
+}
+
+function updateDashboard(){
+  const entries=getAllEntries();
+  const overall=getStats(entries);
+
+  document.getElementById("overallPercent").textContent=
+    overall.percent+"%";
+
+  document.getElementById("overallCount").textContent=
+    `${overall.done} / ${overall.total} tasks`;
+
+  document.getElementById("overallBar").style.width=
+    overall.percent+"%";
+
+  document.getElementById("remainingCount").textContent=
+    `${overall.total-overall.done} remaining`;
+
+  const container=document.getElementById("subjectProgress");
+  container.innerHTML="";
+
+  Object.keys(syllabus).forEach(subject=>{
+    const subjectEntries=entries.filter(
+      entry=>entry.subject===subject
+    );
+
+    const stats=getStats(subjectEntries);
+    const card=document.createElement("div");
+
+    card.className="progress-card";
+
+    card.innerHTML=`
+      <div class="progress-card-top">
+        <strong>${syllabus[subject].icon} ${subject}</strong>
+        <span class="percent">${stats.percent}%</span>
+      </div>
+      <div class="mini-track">
+        <div class="mini-fill" style="width:${stats.percent}%"></div>
+      </div>
+      <div class="progress-detail">
+        ${stats.done} / ${stats.total} tasks
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+function render(){
+  const main=document.getElementById("syllabus");
+  main.innerHTML="";
+
+  Object.entries(syllabus).forEach(([subject,data])=>{
+    const visible=data.chapters
+      .map(([cls,name,extra])=>({
+        subject,
+        cls,
+        name,
+        extra:!!extra
+      }))
+      .filter(isVisible);
+
+    if(!visible.length)return;
+
+    const heading=document.createElement("div");
+    heading.className="subject-heading";
+
+    heading.innerHTML=`
+      <h2>
+        <span class="subject-icon">${data.icon}</span>${subject}
+      </h2>
+      <span>${visible.length} chapters / topics</span>
+    `;
+
+    main.appendChild(heading);
+
+    if(subject==="English Proficiency" ||
+       subject==="Logical Reasoning"){
+      const section=document.createElement("div");
+      section.className="class-section";
+      section.appendChild(createTable(visible));
+      main.appendChild(section);
+      return;
+    }
+
+    ["11","12"].forEach(cls=>{
+      const chapters=visible.filter(
+        chapter=>chapter.cls===cls
+      );
+
+      if(!chapters.length)return;
+
+      const section=document.createElement("div");
+      section.className="class-section";
+
+      const classHeading=document.createElement("div");
+      classHeading.className="class-heading";
+      classHeading.textContent=`Class ${cls}`;
+
+      section.appendChild(classHeading);
+      section.appendChild(createTable(chapters));
+      main.appendChild(section);
+    });
+  });
+
+  if(!main.children.length){
+    const empty=document.createElement("div");
+    empty.className="subject-empty";
+    empty.textContent=
+      "No matching chapters found. Try another filter or search.";
+    main.appendChild(empty);
+  }
+
+  updateDashboard();
+}
+
+function createTable(chapters){
+  const wrap=document.createElement("div");
+  wrap.className="table-wrap";
+
+  const table=document.createElement("table");
+
+  table.innerHTML=`
+    <thead>
+      <tr>
+        <th>Chapter / Topic</th>
+        <th>One Shot</th>
+        <th>Ex 1</th>
+        <th>4A</th>
+        <th>4B</th>
+        <th>PYQs + DPPs (12th)</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  `;
+
+  const tbody=table.querySelector("tbody");
+
+  chapters.forEach(chapter=>{
+    const row=document.createElement("tr");
+
+    const values=getChapterProgress(
+      chapter.subject,
+      chapter.cls,
+      chapter.name
+    );
+
+    const complete=values.every(Boolean);
+
+    if(complete){
+      row.classList.add("completed-row");
+    }
+
+    const first=document.createElement("td");
+    const name=document.createElement("div");
+
+    name.className="chapter-name";
+    name.textContent=chapter.name;
+
+    first.appendChild(name);
+
+    if(chapter.extra){
+      const meta=document.createElement("div");
+      meta.className="chapter-meta";
+
+      const badge=document.createElement("span");
+      badge.className="badge";
+      badge.textContent="BITSAT EXTRA";
+
+      meta.appendChild(badge);
+      first.appendChild(meta);
+    }
+
+    row.appendChild(first);
+
+    tasks.forEach((task,index)=>{
+      const td=document.createElement("td");
+      td.className="checkbox-cell";
+
+      const checkbox=document.createElement("input");
+      checkbox.type="checkbox";
+      checkbox.checked=!!values[index];
+
+      checkbox.setAttribute(
+        "aria-label",
+        `${chapter.subject}: ${chapter.name} - ${task}`
+      );
+
+      checkbox.title=task;
+
+      checkbox.addEventListener("change",()=>{
+        const key=getKey(
+          chapter.subject,
+          chapter.cls,
+          chapter.name
+        );
+
+        const updated=getChapterProgress(
+          chapter.subject,
+          chapter.cls,
+          chapter.name
+        ).slice();
+
+        updated[index]=checkbox.checked;
+        progress[key]=updated;
+
+        saveProgress();
+
+        const allDone=updated.every(Boolean);
+
+        row.classList.toggle("completed-row",allDone);
+
+        updateDashboard();
+
+        showToast(
+          allDone
+            ? "Chapter completed!"
+            : "Progress saved!"
+        );
+      });
+
+      td.appendChild(checkbox);
+      row.appendChild(td);
+    });
+
+    tbody.appendChild(row);
+  });
+
+  wrap.appendChild(table);
+  return wrap;
+}
+
+/* FILTERS */
+
+document.querySelectorAll(".filter").forEach(button=>{
+  button.addEventListener("click",()=>{
+    currentFilter=button.dataset.filter;
+
+    document.querySelectorAll(".filter").forEach(item=>{
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    render();
+  });
+});
+
+/* SEARCH */
+
+document.getElementById("searchInput")
+  .addEventListener("input",event=>{
+    searchTerm=event.target.value.trim().toLowerCase();
+    render();
+  });
+
+/* EXPORT */
+
+document.getElementById("exportBtn")
+  .addEventListener("click",()=>{
+    const backup={
+      app:"JEE + BITSAT Syllabus Tracker",
+      version:2,
+      exportedAt:new Date().toISOString(),
+      progress,
+      formulas: loadFormulas()
+    };
+
+    const blob=new Blob(
+      [JSON.stringify(backup,null,2)],
+      {type:"application/json"}
+    );
+
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+
+    link.href=url;
+    link.download="jee-bitsat-backup.json";
+    link.click();
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+    showToast("Tracker + Formula Book exported!");
+  });
+
+/* IMPORT */
+
+document.getElementById("importBtn")
+  .addEventListener("click",()=>{
+    document.getElementById("importFile").click();
+  });
+
+document.getElementById("importFile")
+  .addEventListener("change",async event=>{
+    const file=event.target.files[0];
+    if(!file)return;
+
+    try{
+      const parsed=JSON.parse(await file.text());
+      const imported=parsed.progress || parsed;
+      const importedFormulas=Array.isArray(parsed.formulas)?parsed.formulas:null;
+
+      if(
+        !imported ||
+        typeof imported!=="object" ||
+        Array.isArray(imported)
+      ){
+        throw new Error("Invalid format");
+      }
+
+      const valid={};
+
+      const knownKeys=new Set(
+        getAllEntries().map(item=>
+          getKey(item.subject,item.cls,item.name)
+        )
+      );
+
+      Object.entries(imported).forEach(([key,value])=>{
+        if(
+          knownKeys.has(key) &&
+          Array.isArray(value) &&
+          value.length===5
+        ){
+          valid[key]=value.map(v=>v===true);
+        }
+      });
+
+      if(!Object.keys(valid).length){
+        throw new Error("No valid progress found");
+      }
+
+      if(!confirm(
+        `Import progress for ${Object.keys(valid).length} chapters? Existing progress will be replaced.`
+      )){
+        event.target.value="";
+        return;
+      }
+
+      progress=valid;
+      saveProgress();
+      if(importedFormulas){
+        localStorage.setItem(FORMULA_STORAGE_KEY, JSON.stringify(importedFormulas));
+        formulas=loadFormulas();
+        renderFormulaBook();
+      }
+      render();
+
+      showToast(importedFormulas ? "Progress + formulas imported!" : "Progress imported successfully!");
+
+    }catch(error){
+      alert(
+        "Could not import this file. Please select a valid tracker JSON backup."
+      );
+    }
+
+    event.target.value="";
+  });
+
+/* RESET */
+
+document.getElementById("resetBtn")
+  .addEventListener("click",()=>{
+    if(!confirm(
+      "Reset ALL your syllabus progress? This cannot be undone unless you have exported a backup."
+    )){
+      return;
+    }
+
+    progress={};
+    saveProgress();
+    render();
+
+    showToast("Progress reset.");
+  });
+
+/* TOAST */
+
+let toastTimer;
+
+function showToast(message){
+  const toast=document.getElementById("toast");
+
+  toast.textContent=message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer=setTimeout(()=>{
+    toast.classList.remove("show");
+  },2200);
+}
+
+/* INITIALIZE */
+
+render();
+</script>
+
+<script>
+const FORMULA_STORAGE_KEY = "jee_bitsat_formula_book_v1";
+let formulas = loadFormulas();
+let activeFormulaSubject = "All Subjects";
+let activeFormulaSearch = "";
+
+function loadFormulas(){
+  try{
+    const raw=localStorage.getItem(FORMULA_STORAGE_KEY);
+    if(!raw) return buildDefaultFormulas();
+    const parsed=JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : buildDefaultFormulas();
+  }catch(e){ return buildDefaultFormulas(); }
+}
+function saveFormulas(){
+  localStorage.setItem(FORMULA_STORAGE_KEY,JSON.stringify(formulas));
+}
+function formulaKey(subject,cls,chapter){return `${subject}|||${cls}|||${chapter}`;}
+function allPcmChapters(){
+  const out=[];
+  ["Physics","Chemistry","Mathematics"].forEach(subject=>{
+    syllabus[subject].chapters.forEach(([cls,name,extra])=>out.push({subject,cls,name,extra:!!extra}));
+  });
+  return out;
+}
+function buildDefaultFormulas(){
+  const out=[];
+  const add=(subject,cls,chapter,title,latex,note="")=>out.push({
+    id:"default-"+out.length,subject,cls,chapter,title,latex,note,default:true
+  });
+  const P = {
+    "Units and Measurements":[["Dimensional formula","[Q]=M^aL^bT^c","Use dimensional homogeneity to check equations."],["Percentage error","\\frac{\\Delta Q}{Q}=|a|\\frac{\\Delta A}{A}+|b|\\frac{\\Delta B}{B}","For Q=A^aB^b; add maximum fractional errors."]],
+    "Mathematical Tools":[["Slope and derivative","m=\\frac{dy}{dx}","Instantaneous rate of change."],["Small-angle approximation","\\sin\\theta\\approx\\tan\\theta\\approx\\theta,\\quad \\cos\\theta\\approx1","Valid when θ is in radians and small."]],
+    "Vectors":[["Dot product","\\vec A\\cdot\\vec B=AB\\cos\\theta","Scalar product; zero for perpendicular vectors."],["Cross product","|\\vec A\\times\\vec B|=AB\\sin\\theta","Magnitude equals parallelogram area."]],
+    "Motion in a Straight Line":[["Velocity and acceleration","v=u+at,\\quad s=ut+\\frac12at^2","Constant acceleration."],["Velocity-position relation","v^2=u^2+2as","Useful when time is absent."]],
+    "Motion in a Plane":[["Projectile range","R=\\frac{u^2\\sin2\\theta}{g}","Same launch and landing level."],["Projectile maximum height","H=\\frac{u^2\\sin^2\\theta}{2g}","Neglect air resistance."]],
+    "Laws of Motion":[["Newton's second law","\\vec F_{net}=\\frac{d\\vec p}{dt}=m\\vec a","For constant mass."],["Friction","f_s\\leq\\mu_sN,\\quad f_k=\\mu_kN","Static friction is self-adjusting up to its limit."]],
+    "Work, Energy and Power":[["Work-energy theorem","W_{net}=\\Delta K=\\frac12m(v^2-u^2)","Net work equals change in kinetic energy."],["Power","P=\\frac{dW}{dt}=\\vec F\\cdot\\vec v","Instantaneous power."]],
+    "System of Particles and Centre of Mass":[["Centre of mass","\\vec R_{cm}=\\frac{\\sum m_i\\vec r_i}{\\sum m_i}","For discrete particles."],["Impulse-momentum theorem","\\vec J=\\int\\vec Fdt=\\Delta\\vec p","Area under force-time graph."]],
+    "Rotational Motion":[["Torque and angular momentum","\\vec\\tau=I\\vec\\alpha,\\quad \\vec L=I\\vec\\omega","Fixed-axis rotation."],["Rolling without slipping","v_{cm}=R\\omega,\\quad a_{cm}=R\\alpha","Total kinetic energy includes translation and rotation."]],
+    "Gravitation":[["Newton's law","F=\\frac{GMm}{r^2}","Along the line joining the masses."],["Orbital speed","v_o=\\sqrt{\\frac{GM}{r}}","Circular orbit around mass M."]],
+    "Mechanical Properties of Solids":[["Young's modulus","Y=\\frac{(F/A)}{\\Delta L/L}","Within elastic limit."],["Elastic energy density","u=\\frac12(\\text{stress})(\\text{strain})","Energy stored per unit volume."]],
+    "Mechanical Properties of Fluids":[["Continuity equation","A_1v_1=A_2v_2","Incompressible steady flow."],["Bernoulli equation","P+\\frac12\\rho v^2+\\rho gh=\\text{constant}","Along a streamline for ideal flow."]],
+    "Thermal Properties of Matter":[["Calorimetry","Q=mc\\Delta T","No phase change."],["Linear expansion","\\Delta L=\\alpha L_0\\Delta T","Small temperature range."]],
+    "Thermodynamics":[["First law","\\Delta Q=\\Delta U+W","W is work done by the system."],["Ideal-gas isothermal work","W=nRT\\ln\\frac{V_2}{V_1}","Reversible isothermal expansion."]],
+    "Kinetic Theory of Gases":[["Ideal gas equation","PV=nRT=Nk_BT","Equation of state."],["RMS speed","v_{rms}=\\sqrt{\\frac{3RT}{M}}","M is molar mass in kg mol⁻¹."]],
+    "Oscillations":[["SHM displacement","x=A\\cos(\\omega t+\\phi)","Simple harmonic motion."],["Spring-mass period","T=2\\pi\\sqrt{\\frac{m}{k}}","Ideal spring, small oscillations."]],
+    "Waves":[["Wave relation","v=\\nu\\lambda","Speed = frequency × wavelength."],["String fundamental frequency","f_1=\\frac{1}{2L}\\sqrt{\\frac{T}{\\mu}}","String fixed at both ends."]],
+    "Electric Charges and Fields":[["Coulomb's law","F=\\frac{1}{4\\pi\\varepsilon_0}\\frac{|q_1q_2|}{r^2}","Vacuum; direction along line joining charges."],["Electric field","\\vec E=\\frac{\\vec F}{q_0}","Force per unit positive test charge."]],
+    "Electrostatic Potential and Capacitance":[["Potential of point charge","V=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r}","Zero potential at infinity."],["Capacitance","C=\\frac{Q}{V},\\quad C_{parallel}=\\sum C_i","Parallel capacitors add directly."]],
+    "Current Electricity":[["Ohm's law","V=IR","For an ohmic conductor at constant temperature."],["Drift current","I=neAv_d","n is carrier number density."]],
+    "Moving Charges and Magnetism":[["Magnetic force","\\vec F=q(\\vec v\\times\\vec B)","Magnitude qvB sinθ."],["Circular path in B","r=\\frac{mv}{|q|B}","Velocity perpendicular to uniform magnetic field."]],
+    "Magnetism and Matter":[["Magnetic dipole torque","\\tau=MB\\sin\\theta","Dipole in uniform magnetic field."],["Axial field of bar magnet","B=\\frac{\\mu_0}{4\\pi}\\frac{2M}{r^3}","Short bar magnet, far-field approximation."]],
+    "Electromagnetic Induction":[["Faraday-Lenz law","\\mathcal E=-\\frac{d\\Phi_B}{dt}","Negative sign expresses opposition to flux change."],["Motional emf","\\mathcal E=Blv","Rod moves perpendicular to B and its length."]],
+    "Alternating Current":[["AC impedance (series RLC)","Z=\\sqrt{R^2+(X_L-X_C)^2}","X_L=ωL and X_C=1/(ωC)."],["Resonance frequency","\\omega_0=\\frac{1}{\\sqrt{LC}}","At resonance, impedance is R."]],
+    "Electromagnetic Waves":[["Wave speed","c=\\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}}","In vacuum."],["Field ratio","\\frac{E_0}{B_0}=c","Electric and magnetic fields are in phase."]],
+    "Ray Optics and Optical Instruments":[["Mirror/lens formula","\\frac1f=\\frac1v+\\frac1u","Use the Cartesian sign convention."],["Magnification","m=\\frac{h_i}{h_o}=\\frac vu","For thin lens with sign convention."]],
+    "Wave Optics":[["Young's fringe width","\\beta=\\frac{\\lambda D}{d}","YDSE; D≫d."],["Single-slit minima","a\\sin\\theta=m\\lambda","m=±1,±2,…"]],
+    "Dual Nature of Radiation and Matter":[["Photoelectric equation","K_{max}=h\\nu-\\phi=eV_s","Threshold frequency ν₀=φ/h."],["de Broglie wavelength","\\lambda=\\frac hp","Matter waves."]],
+    "Atoms":[["Bohr radius","r_n=a_0\\frac{n^2}{Z}","Hydrogen-like atom."],["Energy level","E_n=-13.6\\frac{Z^2}{n^2}\\text{ eV}","Hydrogen-like species."]],
+    "Nuclei":[["Mass-energy relation","E=\\Delta mc^2","Mass defect converted to binding energy."],["Radioactive decay","N=N_0e^{-\\lambda t},\\quad T_{1/2}=\\frac{0.693}{\\lambda}","Exponential decay law."]],
+    "Semiconductor Electronics":[["Conductivity","\\sigma=e(n\\mu_e+p\\mu_h)","Intrinsic: n=p=n_i."],["Transistor current gain","\\beta=\\frac{I_C}{I_B},\\quad I_E=I_C+I_B","Common-emitter configuration."]],
+    "Communication Systems":[["Amplitude modulation index","m=\\frac{A_m}{A_c}=\\frac{A_{max}-A_{min}}{A_{max}+A_{min}}","For sinusoidal AM."],["AM bandwidth","BW=2f_m","Antenna length is typically about λ/4 for efficient transmission."]],
+    "Experimental Skills":[["Percentage error","\\%\\text{ error}=\\frac{|x_{measured}-x_{true}|}{|x_{true}|}\\times100","Report units and significant figures."],["Least count","LC=\\frac{\\text{pitch}}{\\text{number of divisions}}","For a standard vernier/screw instrument as applicable."]]
+  };
+  const C = {
+    "Some Basic Concepts of Chemistry":[["Mole relation","n=\\frac{m}{M}=\\frac{N}{N_A}","M is molar mass."],["Molarity","M=\\frac{n_{solute}}{V_{solution}(L)}","Temperature-dependent concentration unit."]],
+    "Structure of Atom":[["Bohr energy","E_n=-13.6\\frac{Z^2}{n^2}\\text{ eV}","Hydrogen-like species."],["de Broglie relation","\\lambda=\\frac{h}{mv}","Matter-wave wavelength."]],
+    "Classification of Elements and Periodicity":[["Effective nuclear charge","Z_{eff}=Z-S","S is shielding constant."],["Ionisation enthalpy trend","IE\\uparrow\\text{ across a period; generally }\\downarrow\\text{ down a group}","Remember common exceptions due to subshell stability."]],
+    "Chemical Bonding and Molecular Structure":[["Formal charge","FC=V-L-\\frac B2","V valence e⁻; L nonbonding e⁻; B bonding e⁻."],["Dipole moment","\\mu=q\\times r","Vector sum determines molecular polarity."]],
+    "Chemical Thermodynamics":[["Gibbs energy","\\Delta G=\\Delta H-T\\Delta S","Spontaneous at constant T,P when ΔG<0."],["Hess's law","\\Delta H_{overall}=\\sum\\Delta H_{steps}","Enthalpy is a state function."]],
+    "Equilibrium":[["Equilibrium constant","K_c=\\frac{[C]^c[D]^d}{[A]^a[B]^b}","For aA+bB ⇌ cC+dD."],["pH and pOH","pH=-\\log[H^+],\\quad pH+pOH=14","At 25 °C for dilute aqueous solutions."]],
+    "Redox Reactions":[["Equivalent mass","E=\\frac{\\text{molar mass}}{n\\text{-factor}}","n-factor depends on the reaction."],["Nernst relation","E=E^\\circ-\\frac{0.0591}{n}\\log Q","At 298 K."]],
+    "Organic Chemistry: Basic Principles and Techniques":[["Degree of unsaturation","DBE=\\frac{2C+2+N-H-X}{2}","X = halogens; ignore O and divalent S."],["Inductive effect","-I/+I\\text{ effect changes stability and acidity}","Compare substituent effects; resonance may dominate."]],
+    "Hydrocarbons":[["Alkene addition","RCH=CH_2+HBr\\rightarrow RCHBrCH_3","Markovnikov addition without peroxide."],["Alkyne complete hydrogenation","RC\\equiv CR'+2H_2\\xrightarrow{Ni}RCH_2CH_2R'","Excess H₂ gives alkane."]],
+    "States of Matter":[["Ideal gas equation","PV=nRT","Use consistent SI units."],["van der Waals equation","\\left(P+\\frac{an^2}{V^2}\\right)(V-nb)=nRT","a: attractions; b: excluded volume."]],
+    "Hydrogen":[["H₂O₂ decomposition","2H_2O_2\\rightarrow2H_2O+O_2","Catalysed by MnO₂; volume strength = 5.6 × molarity."],["Volume strength","V.S.=5.6\\,M","For H₂O₂ solution, M in mol L⁻¹."]],
+    "The s-Block Elements":[["Thermal decomposition trend","MCO_3\\rightarrow MO+CO_2","Thermal stability generally increases down Group 2."],["Flame test colours","Li: crimson; Na: yellow; K: lilac; Ca: brick-red","Characteristic flame colours."]],
+    "Environmental Chemistry":[["Ozone depletion cycle","Cl\\cdot+O_3\\rightarrow ClO\\cdot+O_2","Cl· is regenerated catalytically."],["Acid rain","\\text{rainwater pH}<5.6","Mainly due to sulfur and nitrogen oxides."]],
+    "Chemistry of Everyday Life":[["Antacid neutralisation","HCl+OH^-\\rightarrow H_2O+Cl^-","Antacids neutralise excess gastric acid."],["Soap micelle","\\text{hydrophobic tails inward; ionic heads outward}","Micelles help disperse oily dirt in water."]],
+    "The Solid State":[["Density of unit cell","\\rho=\\frac{Z M}{a^3N_A}","Z = particles per unit cell."],["Packing efficiency","\\text{SC}=52.4\\%,\\quad\\text{BCC}=68\\%,\\quad\\text{FCC/HCP}=74\\%","Common cubic close-packed values."]],
+    "Solutions":[["Raoult's law","p_i=x_i p_i^\\circ","For an ideal solution."],["Osmotic pressure","\\pi=CRT","Dilute solution; T in kelvin."]],
+    "Electrochemistry":[["Cell potential","E^\\circ_{cell}=E^\\circ_{cathode}-E^\\circ_{anode}","Use reduction potentials."],["Gibbs energy and emf","\\Delta G=-nFE_{cell}","For a galvanic cell."]],
+    "Chemical Kinetics":[["First-order integrated law","k=\\frac{2.303}{t}\\log\\frac{[A]_0}{[A]}","First-order reaction."],["Half-life (first order)","t_{1/2}=\\frac{0.693}{k}","Independent of initial concentration."]],
+    "Surface Chemistry":[["Freundlich isotherm","\\frac{x}{m}=kP^{1/n}","Empirical adsorption relation."],["Hardy-Schulze rule","\\text{coagulating power}\\propto\\frac1{\\text{critical coagulation concentration}}","Higher counter-ion charge gives stronger coagulation."]],
+    "General Principles and Processes of Isolation of Metals":[["Ellingham criterion","\\Delta G^\\circ_{reduction}<0","A reducing agent can reduce oxide when its oxidation line is lower."],["Roasting and calcination","2MS+3O_2\\rightarrow2MO+2SO_2","Roasting converts many sulphide ores to oxides."]],
+    "The p-Block Elements":[["Oxidation state trend","\\text{inert pair effect increases down heavier p-block groups}","Lower oxidation states become more stable down the group."],["Oxoacid strength","\\text{higher oxidation state / greater O character generally increases acidity}","Compare structures and conjugate-base stability."]],
+    "The d- and f-Block Elements":[["Magnetic moment","\\mu=\\sqrt{n(n+2)}\\,BM","Spin-only; n unpaired electrons."],["Oxidation-state stability","\\text{variable oxidation states arise from similar }ns\\text{ and }(n-1)d\\text{ energies}","d-block trend concept."]],
+    "Coordination Compounds":[["Effective atomic number","EAN=Z-\\text{oxidation state}+2(\\text{coordination number})","For ligands donating two electrons each."],["Magnetic moment","\\mu=\\sqrt{n(n+2)}\\,BM","Spin-only formula."]],
+    "Haloalkanes and Haloarenes":[["Wurtz reaction","2R-X+2Na\\rightarrow R-R+2NaX","Dry ether; best for symmetrical alkanes."],["SN1 rate","\\text{Rate}=k[RX]","Carbocation-forming step is rate determining."]],
+    "Alcohols, Phenols and Ethers":[["Alcohol oxidation","RCH_2OH\\xrightarrow{[O]}RCHO\\xrightarrow{[O]}RCOOH","Primary alcohol oxidation sequence."],["Williamson synthesis","RONa+R'X\\rightarrow ROR'+NaX","Best with primary alkyl halides."]],
+    "Aldehydes, Ketones and Carboxylic Acids":[["Tollens' test","RCHO+2[Ag(NH_3)_2]^+\\rightarrow RCOO^-+2Ag","Aldehydes generally give silver mirror."],["Esterification","RCOOH+R'OH\\rightleftharpoons RCOOR'+H_2O","Acid-catalysed equilibrium."]],
+    "Amines":[["Basicity equilibrium","RNH_2+H_2O\\rightleftharpoons RNH_3^++OH^-","Basicity depends on availability of lone pair and solvation."],["Diazotisation","ArNH_2+NaNO_2+2HCl\\rightarrow ArN_2^+Cl^-+NaCl+2H_2O","273–278 K; primary aromatic amines."]],
+    "Biomolecules":[["Peptide linkage","-CO-NH-","Formed by condensation of amino acids."],["Glucose formula","C_6H_{12}O_6","A reducing aldohexose in its open-chain form."]],
+    "Polymers":[["Nylon-6,6 repeat unit","[-NH(CH_2)_6NHCO(CH_2)_4CO-]_n","Hexamethylenediamine + adipic acid."],["Buna-S monomers","\\text{1,3-butadiene}+\\text{styrene}\\rightarrow\\text{Buna-S}","Copolymer; used in tyres."]],
+    "Chemistry in Everyday Life":[["Antacid action","\\text{base}+HCl\\rightarrow\\text{salt}+H_2O","Neutralisation of excess stomach acid."],["Drug-target interaction","D+R\\rightleftharpoons DR","Reversible drug-receptor complex concept."]],
+    "Principles Related to Practical Chemistry":[["Molarity from titration","M_1V_1n_1=M_2V_2n_2","Use stoichiometric coefficients / equivalents."],["Dilution","M_1V_1=M_2V_2","Same solute; no reaction."]]
+  };
+  const M = {
+    "Sets":[["Inclusion-exclusion","n(A\\cup B)=n(A)+n(B)-n(A\\cap B)","For two finite sets."],["Complement","n(A')=n(U)-n(A)","A′ is relative to universal set U."]],
+    "Relations and Functions":[["Composition","(f\\circ g)(x)=f(g(x))","Check domain compatibility."],["Inverse function","f^{-1}(f(x))=x","Inverse exists when f is bijective on the stated sets."]],
+    "Trigonometric Functions":[["Pythagorean identity","\\sin^2x+\\cos^2x=1","Fundamental identity."],["Sine rule","\\frac a{\\sin A}=\\frac b{\\sin B}=\\frac c{\\sin C}=2R","Triangle circumradius R."]],
+    "Trigonometric Functions":[["Pythagorean identity","\\sin^2x+\\cos^2x=1","Fundamental identity."],["Compound angle","\\sin(A\\pm B)=\\sin A\\cos B\\pm\\cos A\\sin B","Sign changes with ±."]],
+    "Complex Numbers":[["Modulus","|a+ib|=\\sqrt{a^2+b^2}","Distance from origin in Argand plane."],["Polar form","z=r(\\cos\\theta+i\\sin\\theta)","r=|z|; θ=arg z."]],
+    "Quadratic Equations":[["Roots","x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}","For ax²+bx+c=0."],["Discriminant","D=b^2-4ac","D>0 distinct real; D=0 equal; D<0 non-real pair."]],
+    "Linear Inequalities":[["Interval rule","a<b\\Rightarrow a+c<b+c","Adding same real number preserves inequality."],["Sign reversal","a<b,\\ c<0\\Rightarrow ac>bc","Multiplication by a negative reverses inequality."]],
+    "Permutations and Combinations":[["Permutation","{}^nP_r=\\frac{n!}{(n-r)!}","Order matters."],["Combination","{}^nC_r=\\frac{n!}{r!(n-r)!}","Order does not matter."]],
+    "Binomial Theorem":[["General term","T_{r+1}={}^nC_r a^{n-r}b^r","In (a+b)^n."],["Binomial coefficient","{}^nC_r={}^nC_{n-r}","Symmetry property."]],
+    "Sequences and Series":[["AP nth term and sum","a_n=a+(n-1)d,\\quad S_n=\\frac n2[2a+(n-1)d]","Arithmetic progression."],["GP sum","S_n=a\\frac{1-r^n}{1-r}","For r≠1."]],
+    "Straight Lines":[["Slope form","y-y_1=m(x-x_1)","Line through (x₁,y₁)."],["Point-line distance","d=\\frac{|ax_1+by_1+c|}{\\sqrt{a^2+b^2}}","Line ax+by+c=0."]],
+    "Conic Sections":[["Parabola","y^2=4ax,\\quad latus\\ rectum=4a","Standard right-opening parabola."],["Ellipse","\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1,\\quad e=\\sqrt{1-\\frac{b^2}{a^2}}","a≥b."]],
+    "Introduction to Three-Dimensional Geometry":[["Distance in 3D","d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}","Distance between two points."],["Section formula","P=\\left(\\frac{mx_2+nx_1}{m+n},\\frac{my_2+ny_1}{m+n},\\frac{mz_2+nz_1}{m+n}\\right)","Internal division in ratio m:n."]],
+    "Limits and Derivatives":[["Standard limit","\\lim_{x\\to0}\\frac{\\sin x}{x}=1","x in radians."],["Derivative power rule","\\frac{d}{dx}x^n=nx^{n-1}","For real n where defined."]],
+    "Statistics":[["Mean","\\bar x=\\frac{\\sum f_ix_i}{\\sum f_i}","For frequency distribution."],["Variance","\\sigma^2=\\frac{\\sum f_i(x_i-\\bar x)^2}{\\sum f_i}","Population variance."]],
+    "Probability":[["Conditional probability","P(A|B)=\\frac{P(A\\cap B)}{P(B)}","P(B)>0."],["Bayes' theorem","P(A_i|B)=\\frac{P(A_i)P(B|A_i)}{\\sum_jP(A_j)P(B|A_j)}","For mutually exclusive, exhaustive Aᵢ."]],
+    "Mathematical Induction":[["Induction structure","P(1)\\text{ true; }P(k)\\Rightarrow P(k+1)","Then P(n) holds for all natural n in range."],["Sum of first n integers","1+2+\\cdots+n=\\frac{n(n+1)}2","Common induction result."]],
+    "Mathematical Reasoning":[["De Morgan laws","\\neg(p\\land q)\\equiv(\\neg p\\lor\\neg q)","Also ¬(p∨q) ≡ (¬p∧¬q)."],["Implication","p\\Rightarrow q\\equiv\\neg p\\lor q","False only when p is true and q is false."]],
+    "Inverse Trigonometric Functions":[["Principal range","\\sin^{-1}x\\in[-\\frac\\pi2,\\frac\\pi2]","Principal value range."],["Complement identity","\\tan^{-1}x+\\tan^{-1}\\frac1x=\\frac\\pi2\\ (x>0)","For x>0."]],
+    "Matrices":[["Matrix product","(AB)_{ij}=\\sum_k a_{ik}b_{kj}","Order matters; AB need not equal BA."],["Inverse of 2×2","A^{-1}=\\frac1{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}","For nonzero determinant."]],
+    "Determinants":[["2×2 determinant","\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc","Zero determinant means singular matrix."],["Area of triangle","\\Delta=\\frac12\\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\\right|","Coordinate geometry determinant result."]],
+    "Continuity and Differentiability":[["Continuity at a","\\lim_{x\\to a}f(x)=f(a)","Left and right limits must agree."],["Product rule","(uv)'=u'v+uv'","Differentiable functions."]],
+    "Applications of Derivatives":[["Tangent slope","m=f'(a)","At x=a."],["Increasing function test","f'(x)>0\\Rightarrow f\\text{ increasing}","On an interval where derivative is positive."]],
+    "Integrals":[["Power integral","\\int x^n dx=\\frac{x^{n+1}}{n+1}+C","n≠−1."],["Integration by parts","\\int u\\,dv=uv-\\int v\\,du","Choose u using ILATE as a heuristic."]],
+    "Applications of Integrals":[["Area under curve","A=\\int_a^b y\\,dx","For y≥0 over the interval."],["Area between curves","A=\\int_a^b(y_{upper}-y_{lower})\\,dx","Split intervals if curves cross."]],
+    "Differential Equations":[["Variable separable","\\frac{dy}{dx}=g(x)h(y)\\Rightarrow\\int\\frac{dy}{h(y)}=\\int g(x)dx","Separate variables."],["Linear first order","\\frac{dy}{dx}+Py=Q,\\quad IF=e^{\\int Pdx}","Solution: y·IF = ∫Q·IF dx + C."]],
+    "Vector Algebra":[["Dot product","\\vec a\\cdot\\vec b=|a||b|\\cos\\theta","Perpendicular vectors have zero dot product."],["Cross product magnitude","|\\vec a\\times\\vec b|=|a||b|\\sin\\theta","Area of parallelogram."]],
+    "Three-Dimensional Geometry":[["Line in vector form","\\vec r=\\vec a+\\lambda\\vec b","a is position vector; b is direction vector."],["Angle between lines","\\cos\\theta=\\frac{|\\vec b_1\\cdot\\vec b_2|}{|b_1||b_2|}","Acute angle between direction vectors."]],
+    "Planes in Three-Dimensional Geometry":[["Plane equation","ax+by+cz+d=0","Normal vector is (a,b,c)."],["Point-plane distance","D=\\frac{|ax_1+by_1+cz_1+d|}{\\sqrt{a^2+b^2+c^2}}","Distance from point to plane."]],
+    "Linear Programming":[["Objective function","Z=ax+by","Maximise/minimise over feasible region."],["Corner point principle","\\text{Optimum occurs at a vertex of feasible region}","Check all feasible corner points."]]
+  };
+
+  allPcmChapters().forEach(ch=>{
+    const bank=ch.subject==="Physics"?P:ch.subject==="Chemistry"?C:M;
+    let items=bank[ch.name];
+    if(!items && ch.subject==="Mathematics" && ch.name==="Relations and Functions") items=M["Relations and Functions"];
+    if(!items) items=ch.subject==="Physics"
+      ? [["Core relation","\\text{Use the defining law and its SI units}","Check dimensions, sign convention and limiting cases."],["Useful proportionality","Q\\propto x^a y^b","Convert proportionality into a ratio before substituting."]]
+      : ch.subject==="Chemistry"
+      ? [["Stoichiometric relation","n=\\frac{m}{M}=\\frac{N}{N_A}","Start from the balanced chemical equation."],["Concentration relation","C=\\frac{n}{V}","Use litres for molarity and consistent units."]]
+      : [["Core identity","\\text{Write the defining relation, then simplify}","Check domain restrictions and special values."],["Standard result","\\text{Substitute carefully and verify the allowed interval}","Check endpoints and equality conditions."]];
+    items.forEach(([title,latex,note])=>add(ch.subject,ch.cls,ch.name,title,latex,note));
+  });
+  return out;
+}
+function formulaChapterOptions(){
+  const select=document.getElementById("formulaChapterFilter");
+  const old=select.value;
+  select.innerHTML='<option value="">All chapters</option>';
+  allPcmChapters().forEach(ch=>{
+    const opt=document.createElement("option");
+    opt.value=formulaKey(ch.subject,ch.cls,ch.name);
+    opt.textContent=`${ch.subject} · Class ${ch.cls} · ${ch.name}${ch.extra?" · BITSAT EXTRA":""}`;
+    select.appendChild(opt);
+  });
+  if([...select.options].some(o=>o.value===old))select.value=old;
+}
+function renderMath(target,latex){
+  try{
+    if(window.katex){katex.render(latex,target,{throwOnError:true,displayMode:true,strict:"ignore"});}
+    else target.textContent=latex;
+  }catch(e){target.textContent=latex;}
+}
+function renderFormulaBook(){
+  const host=document.getElementById("formulaList");
+  if(!host)return;
+  formulaChapterOptions();
+  const selected=document.getElementById("formulaChapterFilter").value;
+  const query=activeFormulaSearch.toLowerCase();
+  const entries=allPcmChapters();
+  host.innerHTML="";
+  let visible=0;
+  entries.forEach(ch=>{
+    if(activeFormulaSubject!=="All Subjects"&&ch.subject!==activeFormulaSubject)return;
+    if(selected&&selected!==formulaKey(ch.subject,ch.cls,ch.name))return;
+    const items=formulas.filter(f=>f.subject===ch.subject&&f.cls===ch.cls&&f.chapter===ch.name&&
+      (!query||[f.title,f.latex,f.note,ch.name,ch.subject].join(" ").toLowerCase().includes(query)));
+    if(!items.length)return;
+    visible+=items.length;
+    const group=document.createElement("section");group.className="formula-group";
+    const head=document.createElement("div");head.className="formula-group-head";
+    const h=document.createElement("h2");h.textContent=ch.name;head.appendChild(h);
+    const meta=document.createElement("div");meta.className="formula-meta";
+    const sub=document.createElement("span");sub.className="formula-chip";sub.textContent=`${ch.subject} · Class ${ch.cls}`;meta.appendChild(sub);
+    if(ch.extra){const b=document.createElement("span");b.className="badge";b.textContent="BITSAT EXTRA";meta.appendChild(b);}
+    head.appendChild(meta);group.appendChild(head);
+    const grid=document.createElement("div");grid.className="formula-grid";
+    items.forEach(f=>{
+      const card=document.createElement("article");card.className="formula-card";
+      const top=document.createElement("div");top.className="formula-card-top";
+      const title=document.createElement("div");title.className="formula-title";title.textContent=f.title;top.appendChild(title);
+      const del=document.createElement("button");del.className="formula-delete";del.textContent="Delete";
+      del.addEventListener("click",()=>{if(confirm("Delete this formula?")){formulas=formulas.filter(x=>x.id!==f.id);saveFormulas();renderFormulaBook();showToast("Formula deleted.");}});
+      top.appendChild(del);card.appendChild(top);
+      const eq=document.createElement("div");eq.className="formula-equation";renderMath(eq,f.latex);card.appendChild(eq);
+      if(f.note){const note=document.createElement("div");note.className="formula-note";note.textContent=f.note;card.appendChild(note);}
+      grid.appendChild(card);
+    });
+    group.appendChild(grid);host.appendChild(group);
+  });
+  if(!visible){const empty=document.createElement("div");empty.className="formula-empty";empty.textContent="No formulas match this search. Try another term or add your own formula.";host.appendChild(empty);}
+}
+function switchView(view){
+  const tracker=view==="tracker";
+  document.getElementById("trackerView").hidden=!tracker;
+  document.getElementById("formulaView").hidden=tracker;
+  document.querySelectorAll(".view-tab").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+  if(!tracker)renderFormulaBook();
+}
+document.querySelectorAll(".view-tab").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
+document.querySelectorAll(".formula-filter").forEach(b=>b.addEventListener("click",()=>{
+  activeFormulaSubject=b.dataset.subject;
+  document.querySelectorAll(".formula-filter").forEach(x=>x.classList.toggle("active",x===b));
+  renderFormulaBook();
+}));
+document.getElementById("formulaSearch").addEventListener("input",e=>{activeFormulaSearch=e.target.value.trim();renderFormulaBook();});
+document.getElementById("formulaChapterFilter").addEventListener("change",renderFormulaBook);
+
+/* Add Formula modal */
+const modal=document.createElement("div");
+modal.className="modal-backdrop";modal.id="formulaModal";
+modal.innerHTML=`<form class="formula-modal" id="formulaForm">
+  <h2>＋ Add Formula</h2>
+  <div class="formula-field"><label for="newFormulaSubject">Subject</label><select id="newFormulaSubject"><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select></div>
+  <div class="formula-field"><label for="newFormulaChapter">Chapter</label><select id="newFormulaChapter"></select></div>
+  <div class="formula-field"><label for="newFormulaTitle">Formula title</label><input id="newFormulaTitle" required maxlength="100" placeholder="e.g. Time period of a pendulum"></div>
+  <div class="formula-field"><label for="newFormulaLatex">LaTeX formula</label><textarea id="newFormulaLatex" required placeholder="e.g. T = 2\\pi\\sqrt{L/g}"></textarea></div>
+  <div class="formula-field"><label>Live preview</label><div class="formula-preview" id="formulaPreview">Your formula preview will appear here.</div></div>
+  <div class="formula-field"><label for="newFormulaNote">Optional note / condition</label><textarea id="newFormulaNote" placeholder="Conditions, shortcuts, units..."></textarea></div>
+  <div class="formula-modal-actions"><button type="button" class="btn" id="cancelFormula">Cancel</button><button class="btn primary" type="submit">Save Formula</button></div>
+</form>`;
+document.body.appendChild(modal);
+function refreshNewChapterOptions(){
+  const subject=document.getElementById("newFormulaSubject").value;
+  const select=document.getElementById("newFormulaChapter");
+  select.innerHTML="";
+  allPcmChapters().filter(c=>c.subject===subject).forEach(ch=>{
+    const o=document.createElement("option");o.value=JSON.stringify({cls:ch.cls,name:ch.name});
+    o.textContent=`Class ${ch.cls} · ${ch.name}${ch.extra?" · BITSAT EXTRA":""}`;select.appendChild(o);
+  });
+}
+document.getElementById("addFormulaBtn").addEventListener("click",()=>{refreshNewChapterOptions();modal.classList.add("open");});
+document.getElementById("newFormulaSubject").addEventListener("change",refreshNewChapterOptions);
+document.getElementById("cancelFormula").addEventListener("click",()=>modal.classList.remove("open"));
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open");});
+document.getElementById("newFormulaLatex").addEventListener("input",e=>{
+  const preview=document.getElementById("formulaPreview");preview.innerHTML="";
+  renderMath(preview,e.target.value.trim()||"\\text{Your formula preview will appear here}");
+});
+document.getElementById("formulaForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const subject=document.getElementById("newFormulaSubject").value;
+  const selected=JSON.parse(document.getElementById("newFormulaChapter").value);
+  const ch=allPcmChapters().find(x=>x.subject===subject&&x.cls===selected.cls&&x.name===selected.name);
+  const latex=document.getElementById("newFormulaLatex").value.trim();
+  formulas.push({id:"custom-"+Date.now()+"-"+Math.random().toString(36).slice(2),subject,cls:selected.cls,chapter:selected.name,
+    title:document.getElementById("newFormulaTitle").value.trim(),latex,note:document.getElementById("newFormulaNote").value.trim(),default:false});
+  saveFormulas();modal.classList.remove("open");e.target.reset();renderFormulaBook();showToast("Formula saved!");
+});
+/* Keep KaTeX preview and initial defaults ready after the CDN loads. */
+window.addEventListener("load",()=>{renderFormulaBook();});
+</script>
+
+<script>
+/* CLOUD SYNC â€” localStorage remains the source of instant offline writes. */
+(function(){
+  const PIN_KEY = "jee_bitsat_sync_pin_v1";
+  const pinInput = document.getElementById("syncPinInput");
+  const syncButton = document.getElementById("syncBtn");
+  const status = document.getElementById("syncStatus");
+  const storedPin = localStorage.getItem(PIN_KEY) || "";
+  pinInput.value = storedPin;
+  let saveTimer;
+  let syncing = false;
+
+  function setStatus(kind, text){
+    status.className = "cloud-status" + (kind ? " " + kind : "");
+    status.textContent = text;
+  }
+  function pin(){
+    const value = pinInput.value.trim();
+    if(value) localStorage.setItem(PIN_KEY, value); else localStorage.removeItem(PIN_KEY);
+    return value;
+  }
+  function localSnapshot(){
+    return {progress, formulas};
+  }
+  function hasProgress(value){ return value && typeof value === "object" && Object.keys(value).length > 0; }
+  function mergeProgress(local, cloud){
+    const merged = {};
+    const keys = new Set([...Object.keys(local || {}), ...Object.keys(cloud || {})]);
+    keys.forEach(key=>{
+      const a = Array.isArray(local && local[key]) ? local[key] : [];
+      const b = Array.isArray(cloud && cloud[key]) ? cloud[key] : [];
+      if(a.length || b.length) merged[key] = Array.from({length:5},(_,i)=>a[i]===true || b[i]===true);
+    });
+    return merged;
+  }
+  function mergeFormulas(local, cloud){
+    const result = []; const seen = new Set();
+    [...(cloud || []), ...(local || [])].forEach(item=>{
+      if(!item || typeof item !== "object") return;
+      const key = item.id || [item.subject,item.cls,item.chapter,item.title,item.latex].join("||");
+      if(!seen.has(key)){ seen.add(key); result.push(item); }
+    });
+    return result;
+  }
+  function writeLocal(snapshot){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot.progress));
+      localStorage.setItem(FORMULA_STORAGE_KEY, JSON.stringify(snapshot.formulas));
+    }catch(e){}
+  }
+  async function request(url, options){
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(), 12000);
+    try{
+      return await fetch(url, Object.assign({}, options, {signal:controller.signal, headers:Object.assign({"x-sync-pin":pin()}, (options && options.headers) || {})}));
+    }finally{ clearTimeout(timeout); }
+  }
+  async function syncNow(){
+    if(syncing) return;
+    syncing = true; setStatus("waking", "ðŸŸ¡ Waking Cloud...");
+    try{
+      const response = await request("/api/sync", {method:"GET"});
+      if(!response.ok) throw new Error("sync unavailable");
+      const cloud = await response.json();
+      const local = localSnapshot();
+      const merged = {
+        progress: mergeProgress(local.progress, cloud.progress || {}),
+        formulas: mergeFormulas(local.formulas, cloud.formulas || [])
+      };
+      writeLocal(merged); progress=merged.progress; formulas=merged.formulas;
+      render(); renderFormulaBook();
+      const saved = await request("/api/sync", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(merged)});
+      if(!saved.ok) throw new Error("save unavailable");
+      setStatus("synced", "ðŸŸ¢ Cloud Synced");
+    }catch(error){
+      setStatus("", "âšª Offline Safe Mode");
+    }finally{ syncing=false; }
+  }
+  function scheduleSync(){
+    clearTimeout(saveTimer);
+    setStatus("waking", "ðŸŸ¡ Waking Cloud...");
+    saveTimer=setTimeout(syncNow, 1500);
+  }
+  const originalSaveProgress = saveProgress;
+  saveProgress = function(){ originalSaveProgress(); scheduleSync(); };
+  const originalSaveFormulas = saveFormulas;
+  saveFormulas = function(){ originalSaveFormulas(); scheduleSync(); };
+  pinInput.addEventListener("change", ()=>{ pin(); scheduleSync(); });
+  syncButton.addEventListener("click", syncNow);
+  window.addEventListener("online", syncNow);
+  window.addEventListener("offline", ()=>setStatus("", "âšª Offline Safe Mode"));
+  syncNow();
+})();
+</script>
+</body>
+</html>

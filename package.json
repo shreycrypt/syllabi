@@ -1,0 +1,17 @@
+{
+  "name": "jee-bitsat-syllabus-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first JEE and BITSAT syllabus tracker with Neon sync",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
