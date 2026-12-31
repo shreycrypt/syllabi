@@ -779,7 +779,7 @@ footer {
 @media(max-width:760px){.view-switcher{order:3;width:100%}.view-tab{flex:1;padding:10px 8px}.formula-grid{grid-template-columns:1fr}.formula-toolbar{align-items:stretch}.formula-filters{justify-content:center}.formula-filter{flex:1;padding:9px 8px}.formula-select{width:100%}}
 
 
-/* CLOUD SYNC â€” additive styles; existing tracker styles are unchanged */
+/* CLOUD SYNC — additive styles; existing tracker styles are unchanged */
 .cloud-sync-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .sync-pin{width:128px;background:rgba(28,28,30,.8);border:1px solid var(--border);color:white;border-radius:100px;padding:10px 12px;outline:none;font-size:11px}
 .sync-pin:focus{border-color:var(--blue);background:#1c1c1e}
@@ -787,6 +787,36 @@ footer {
 .cloud-status.synced{color:var(--green);border-color:rgba(48,209,88,.25)}
 .cloud-status.waking{color:var(--amber);border-color:rgba(255,179,64,.25)}
 @media(max-width:650px){.cloud-sync-controls{width:100%}.sync-pin{flex:1;min-width:0}.cloud-status{flex:1;text-align:center}}
+/* NCERT PARENT + ALLEN MODULE ACCORDIONS */
+.accordion-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.expand-toggle{white-space:nowrap}
+.accordion-table{min-width:920px}
+.accordion-parent-row{cursor:pointer;background:rgba(255,255,255,.018)}
+.accordion-parent-row:hover{background:rgba(255,255,255,.055)}
+.accordion-parent-row td{padding-top:15px;padding-bottom:15px}
+.accordion-parent-cell{display:flex;align-items:center;gap:11px;min-width:360px}
+.accordion-chevron{width:18px;color:var(--blue);font-size:17px;transition:transform .3s var(--ease);display:inline-block;text-align:center}
+.accordion-parent-row.open .accordion-chevron{transform:rotate(90deg)}
+.parent-copy{min-width:0;flex:1}
+.parent-title{font-weight:680;color:#f2f2f7;letter-spacing:-.2px}
+.parent-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}
+.parent-progress{display:flex;align-items:center;gap:9px;min-width:154px;justify-content:flex-end}
+.parent-percent{font-size:11px;color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+.parent-mini-track{width:84px;height:4px;background:rgba(255,255,255,.09);border-radius:100px;overflow:hidden}
+.parent-mini-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:100px;transition:width .5s var(--ease)}
+.module-row{display:none;background:rgba(0,0,0,.16)}
+.module-row.visible{display:table-row}
+.module-row td{padding-top:11px;padding-bottom:11px}
+.module-name-cell{padding-left:54px!important}
+.module-copy{display:flex;align-items:center;gap:9px;min-width:320px}
+.module-indent{width:10px;height:1px;background:rgba(10,132,255,.35);position:relative}
+.module-indent::after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.module-name{color:#d9d9e0;font-weight:550}
+.module-badge{display:inline-flex;align-items:center;color:#b7d9ff;background:var(--blue-soft);border:1px solid rgba(10,132,255,.22);border-radius:100px;font-size:9px;font-weight:700;padding:3px 7px;white-space:nowrap}
+.module-row.completed-row .module-name{color:#9bb8a4}
+.accordion-empty{padding:28px;text-align:center;color:var(--secondary);border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+@media(max-width:650px){.accordion-toolbar{width:100%;align-items:stretch}.expand-toggle{width:100%}.accordion-table{min-width:760px}.accordion-parent-cell{min-width:290px}.parent-progress{min-width:120px}.parent-mini-track{width:62px}.module-name-cell{padding-left:34px!important}}
+
 </style>
 </head>
 
@@ -872,6 +902,10 @@ footer {
     placeholder="⌕  Search chapters..."
     aria-label="Search chapters"
   >
+
+  <div class="accordion-toolbar">
+    <button class="btn expand-toggle" id="expandToggle" type="button">Expand All</button>
+  </div>
 </div>
 
 <main id="syllabus"></main>
@@ -1058,497 +1092,239 @@ const syllabus = {
   }
 };
 
-const tasks = [
-  "One Shot",
-  "Ex 1",
-  "4A",
-  "4B",
-  "PYQs + DPPs (12th)"
-];
-
+const tasks = ["One Shot","Ex 1","4A","4B","PYQs"];
 const STORAGE_KEY = "jee_bitsat_syllabus_tracker_v1";
-
 let progress = loadProgress();
 let currentFilter = "all";
 let searchTerm = "";
+let allAccordionsExpanded = false;
 
 function loadProgress(){
-  try{
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : {};
-  }catch(error){
-    return {};
-  }
+  try{ const saved=localStorage.getItem(STORAGE_KEY); return saved?JSON.parse(saved):{}; }
+  catch(error){ return {}; }
 }
-
 function saveProgress(){
-  try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
-  }catch(error){
-    showToast("Unable to save. Check browser storage.");
-  }
+  try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(progress)); }
+  catch(error){ showToast("Unable to save. Check browser storage."); }
 }
-
-function getKey(subject,cls,chapter){
-  return `${subject}|||${cls}|||${chapter}`;
-}
-
+function getKey(subject,cls,chapter){ return subject+"|||"+cls+"|||"+chapter; }
+function getModuleKey(subject,cls,parent,module){ return subject+"|||"+cls+"|||"+parent+"|||"+module; }
 function getChapterProgress(subject,cls,chapter){
-  const key = getKey(subject,cls,chapter);
-  const stored = progress[key];
-
-  if(!Array.isArray(stored) || stored.length !== 5){
-    return [false,false,false,false,false];
-  }
-
+  const stored=progress[getKey(subject,cls,chapter)];
+  if(!Array.isArray(stored)||stored.length!==5)return [false,false,false,false,false];
+  return stored.map(value=>value===true);
+}
+function getModuleProgress(module){
+  const stored=progress[module.key];
+  if(!Array.isArray(stored)||stored.length!==5)return [false,false,false,false,false];
   return stored.map(value=>value===true);
 }
 
-function getAllEntries(){
-  const entries=[];
-
-  Object.entries(syllabus).forEach(([subject,data])=>{
-    data.chapters.forEach(([cls,name,extra])=>{
-      entries.push({
-        subject,
-        cls,
-        name,
-        extra:!!extra
-      });
+const ALLEN_BADGE = "Allen Module";
+const moduleMap = {
+  Physics: {
+    "Units and Measurements": ["Units and Dimensions","Basic Mathematics and Vectors"],
+    "Mathematical Tools": ["Mathematical Tools"],
+    "Motion in a Straight Line": ["Rectilinear Motion"],
+    "Motion in a Plane": ["Projectile Motion","Relative Motion"],
+    "Laws of Motion": ["Newton's Laws of Motion","Friction","Circular Motion"],
+    "Work, Energy and Power": ["Work, Power and Energy"],
+    "System of Particles and Rotational Motion": ["Centre of Mass","Rigid Body Dynamics"],
+    "Mechanical Properties of Solids": ["Properties of Materials"],
+    "Kinetic Theory & Thermodynamics": ["Kinetic Theory of Gases and Thermodynamics"],
+    "Mechanical Properties of Fluids": ["Fluid Mechanics","Mechanical Properties of Fluids"],
+    "Oscillations": ["Simple Harmonic Motion"],
+    "Waves": ["Waves on a String","Sound Waves"]
+  },
+  Chemistry: {
+    "Some Basic Concepts of Chemistry": ["Some Basic Concepts of Chemistry"],
+    "Structure of Atom": ["Atomic Structure"],
+    "Classification of Elements and Periodicity in Properties": ["Periodic Table"],
+    "Chemical Bonding and Molecular Structure": ["Chemical Bonding"],
+    "Redox Reactions": ["Redox and Equivalent Concept"],
+    "Gaseous State": ["Gaseous State"],
+    "Chemical Thermodynamics": ["Thermodynamics and Thermochemistry"],
+    "Equilibrium": ["Chemical and Ionic Equilibrium"],
+    "Chemical Kinetics": ["Chemical Kinetics"],
+    "Organic Chemistry – Some Basic Principles and Techniques": ["IUPAC Nomenclature","General Organic Chemistry (GOC)","Isomerism"],
+    "Hydrocarbons": ["Aromatic Compounds"]
+  },
+  Mathematics: {
+    "Fundamentals of Mathematics": ["Fundamentals of Mathematics"],
+    "Sequences and Series": ["Sequence and Series"],
+    "Complex Numbers and Quadratic Equations": ["Quadratic Expressions and Equations","Complex Numbers"],
+    "Trigonometric Functions": ["Trigonometric Functions and Equations"],
+    "Straight Lines": ["Straight Lines"],
+    "Solution of Triangles": ["Solution of Triangles (Elementary)"],
+    "Conic Sections": ["Circle","Parabola","Ellipse and Hyperbola"],
+    "Permutations and Combinations": ["Permutations and Combinations"],
+    "Binomial Theorem": ["Binomial Theorem"],
+    "Statistics": ["Statistics"]
+  }
+};
+const parentDefinitions = [
+  {subject:"Physics",cls:"11",name:"Units and Measurements",extra:false,legacy:["Units and Measurements"]},
+  {subject:"Physics",cls:"11",name:"Mathematical Tools",extra:false,legacy:["Mathematical Tools"]},
+  {subject:"Physics",cls:"11",name:"Motion in a Straight Line",extra:false,legacy:["Motion in a Straight Line"]},
+  {subject:"Physics",cls:"11",name:"Motion in a Plane",extra:false,legacy:["Motion in a Plane"]},
+  {subject:"Physics",cls:"11",name:"Laws of Motion",extra:false,legacy:["Laws of Motion"]},
+  {subject:"Physics",cls:"11",name:"Work, Energy and Power",extra:false,legacy:["Work, Energy and Power"]},
+  {subject:"Physics",cls:"11",name:"System of Particles and Rotational Motion",extra:false,legacy:["System of Particles and Centre of Mass","Rotational Motion"]},
+  {subject:"Physics",cls:"11",name:"Mechanical Properties of Solids",extra:false,legacy:["Mechanical Properties of Solids"]},
+  {subject:"Physics",cls:"11",name:"Kinetic Theory & Thermodynamics",extra:false,legacy:["Kinetic Theory of Gases","Thermodynamics"]},
+  {subject:"Physics",cls:"11",name:"Mechanical Properties of Fluids",extra:false,legacy:["Mechanical Properties of Fluids"]},
+  {subject:"Physics",cls:"11",name:"Oscillations",extra:false,legacy:["Oscillations"]},
+  {subject:"Physics",cls:"11",name:"Waves",extra:false,legacy:["Waves"]},
+  {subject:"Chemistry",cls:"11",name:"Some Basic Concepts of Chemistry",extra:false,legacy:["Some Basic Concepts of Chemistry"]},
+  {subject:"Chemistry",cls:"11",name:"Structure of Atom",extra:false,legacy:["Structure of Atom"]},
+  {subject:"Chemistry",cls:"11",name:"Classification of Elements and Periodicity in Properties",extra:false,legacy:["Classification of Elements and Periodicity"]},
+  {subject:"Chemistry",cls:"11",name:"Chemical Bonding and Molecular Structure",extra:false,legacy:["Chemical Bonding and Molecular Structure"]},
+  {subject:"Chemistry",cls:"11",name:"Redox Reactions",extra:false,legacy:["Redox Reactions"]},
+  {subject:"Chemistry",cls:"11",name:"Gaseous State",extra:true,legacy:["States of Matter"]},
+  {subject:"Chemistry",cls:"11",name:"Chemical Thermodynamics",extra:false,legacy:["Chemical Thermodynamics"]},
+  {subject:"Chemistry",cls:"11",name:"Equilibrium",extra:false,legacy:["Equilibrium"]},
+  {subject:"Chemistry",cls:"11",name:"Chemical Kinetics",extra:false},
+  {subject:"Chemistry",cls:"11",name:"Organic Chemistry – Some Basic Principles and Techniques",extra:false,legacy:["Organic Chemistry: Basic Principles and Techniques"]},
+  {subject:"Chemistry",cls:"11",name:"Hydrocarbons",extra:false,legacy:["Hydrocarbons"]},
+  {subject:"Mathematics",cls:"11",name:"Fundamentals of Mathematics",extra:false},
+  {subject:"Mathematics",cls:"11",name:"Sequences and Series",extra:false,legacy:["Sequences and Series"]},
+  {subject:"Mathematics",cls:"11",name:"Complex Numbers and Quadratic Equations",extra:false,legacy:["Complex Numbers","Quadratic Equations"]},
+  {subject:"Mathematics",cls:"11",name:"Trigonometric Functions",extra:false,legacy:["Trigonometric Functions"]},
+  {subject:"Mathematics",cls:"11",name:"Straight Lines",extra:false,legacy:["Straight Lines"]},
+  {subject:"Mathematics",cls:"11",name:"Solution of Triangles",extra:true},
+  {subject:"Mathematics",cls:"11",name:"Conic Sections",extra:false,legacy:["Conic Sections"]},
+  {subject:"Mathematics",cls:"11",name:"Permutations and Combinations",extra:false,legacy:["Permutations and Combinations"]},
+  {subject:"Mathematics",cls:"11",name:"Binomial Theorem",extra:false,legacy:["Binomial Theorem"]},
+  {subject:"Mathematics",cls:"11",name:"Statistics",extra:false,legacy:["Statistics"]}
+];
+const chemistryExtras = new Set(["States of Matter","Hydrogen","The s-Block Elements","Environmental Chemistry","The Solid State","Surface Chemistry","General Principles and Processes of Isolation of Metals","The p-Block Elements","Polymers","Chemistry in Everyday Life"]);
+const mathsExtras = new Set(["Mathematical Reasoning","Linear Programming"]);
+function makeModule(subject,cls,parent,name,badge,extra){return {subject,cls,parent,name,badge,extra,key:getModuleKey(subject,cls,parent,name)};}
+function buildParentGroups(){
+  const groups=[]; const used=new Set();
+  parentDefinitions.forEach(def=>{
+    const names=(moduleMap[def.subject]&&moduleMap[def.subject][def.name])||[def.name];
+    groups.push({...def,modules:names.map(name=>makeModule(def.subject,def.cls,def.name,name,ALLEN_BADGE,def.extra))});
+    (def.legacy||[]).forEach(name=>used.add(`${def.subject}|||${def.cls}|||${name}`));
+  });
+  Object.entries(syllabus).forEach(([subject,data])=>data.chapters.forEach(([cls,name,extra])=>{
+    const sourceKey=`${subject}|||${cls}|||${name}`;
+    if(used.has(sourceKey))return;
+    if(parentDefinitions.some(g=>g.subject===subject&&g.cls===cls&&g.name===name))return;
+    const mapped=moduleMap[subject]&&moduleMap[subject][name];
+    const isExtra=!!extra||chemistryExtras.has(name)||mathsExtras.has(name);
+    const moduleNames=(mapped&&cls==="11")?mapped:[name];
+    const badge=(cls==="11"&&mapped)||(cls==="11"&&moduleNames.length)?ALLEN_BADGE:"NCERT";
+    groups.push({subject,cls,name,extra:isExtra,legacy:[name],modules:moduleNames.map(moduleName=>makeModule(subject,cls,name,moduleName,badge,isExtra))});
+  }));
+  return groups;
+}
+const parentGroups=buildParentGroups();
+function migrateLegacyProgress(){
+  let changed=false;
+  parentGroups.forEach(group=>{
+    const legacy=[group.name,...(group.legacy||[])];
+    const sources=legacy.map(name=>progress[getKey(group.subject,group.cls,name)]).filter(value=>Array.isArray(value)&&value.length===5);
+    if(!sources.length)return;
+    group.modules.forEach(module=>{
+      if(!Array.isArray(progress[module.key])||progress[module.key].length!==5){
+        const merged=Array.from({length:5},(_,i)=>sources.some(value=>value[i]===true));
+        progress[module.key]=merged; changed=true;
+      }
     });
   });
-
-  return entries;
+  if(changed)saveProgress();
 }
-
-function isVisible(chapter){
-  if(currentFilter==="11" && chapter.cls!=="11") return false;
-  if(currentFilter==="12" && chapter.cls!=="12") return false;
-  if(currentFilter==="extra" && !chapter.extra) return false;
-
-  if(searchTerm && !(
-    chapter.name.toLowerCase().includes(searchTerm) ||
-    chapter.subject.toLowerCase().includes(searchTerm)
-  )){
-    return false;
-  }
-
-  return true;
+migrateLegacyProgress();
+function getAllEntries(){return parentGroups.flatMap(group=>group.modules);}
+function isVisibleParent(group){
+  if(currentFilter==="11"&&group.cls!=="11")return false;
+  if(currentFilter==="12"&&group.cls!=="12")return false;
+  if(currentFilter==="extra"&&!group.extra&&!group.modules.some(module=>module.extra))return false;
+  const haystack=[group.subject,group.name,...group.modules.map(module=>module.name)].join(" ").toLowerCase();
+  return !searchTerm||haystack.includes(searchTerm);
 }
-
 function getStats(entries){
-  let done=0;
-  const total=entries.length*5;
-
-  entries.forEach(entry=>{
-    done+=getChapterProgress(
-      entry.subject,
-      entry.cls,
-      entry.name
-    ).filter(Boolean).length;
-  });
-
-  return {
-    done,
-    total,
-    percentValue:total?(done/total*100):0,
-    percent:total?(done/total*100).toFixed(2):"0.00"
-  };
+  let done=0; const total=entries.length*5;
+  entries.forEach(entry=>{done+=getModuleProgress(entry).filter(Boolean).length;});
+  return {done,total,percentValue:total?done/total*100:0,percent:total?(done/total*100).toFixed(2):"0.00"};
 }
-
+function getParentStats(group){return getStats(group.modules);}
 function updateDashboard(){
-  const entries=getAllEntries();
-  const overall=getStats(entries);
-
-  document.getElementById("overallPercent").textContent=
-    overall.percent+"%";
-
-  document.getElementById("overallCount").textContent=
-    `${overall.done} / ${overall.total} tasks`;
-
-  document.getElementById("overallBar").style.width=
-    overall.percentValue+"%";
-
-  document.getElementById("remainingCount").textContent=
-    `${overall.total-overall.done} remaining`;
-
-  const container=document.getElementById("subjectProgress");
-  container.innerHTML="";
-
+  const overall=getStats(getAllEntries());
+  document.getElementById("overallPercent").textContent=overall.percent+"%";
+  document.getElementById("overallCount").textContent=`${overall.done} / ${overall.total} tasks`;
+  document.getElementById("overallBar").style.width=overall.percentValue+"%";
+  document.getElementById("remainingCount").textContent=`${overall.total-overall.done} remaining`;
+  const container=document.getElementById("subjectProgress"); container.innerHTML="";
   Object.keys(syllabus).forEach(subject=>{
-    const subjectEntries=entries.filter(
-      entry=>entry.subject===subject
-    );
-
-    const stats=getStats(subjectEntries);
-    const card=document.createElement("div");
-
-    card.className="progress-card";
-
-    card.innerHTML=`
-      <div class="progress-card-top">
-        <strong>${syllabus[subject].icon} ${subject}</strong>
-        <span class="percent">${stats.percent}%</span>
-      </div>
-      <div class="mini-track">
-        <div class="mini-fill" style="width:${stats.percentValue}%"></div>
-      </div>
-      <div class="progress-detail">
-        ${stats.done} / ${stats.total} tasks
-      </div>
-    `;
-
+    const entries=getAllEntries().filter(entry=>entry.subject===subject);
+    const stats=getStats(entries); const card=document.createElement("div"); card.className="progress-card";
+    card.innerHTML=`<div class="progress-card-top"><strong>${syllabus[subject].icon} ${subject}</strong><span class="percent">${stats.percent}%</span></div><div class="mini-track"><div class="mini-fill" style="width:${stats.percentValue}%"></div></div><div class="progress-detail">${stats.done} / ${stats.total} tasks</div>`;
     container.appendChild(card);
   });
 }
-
-function render(){
-  const main=document.getElementById("syllabus");
-  main.innerHTML="";
-
-  Object.entries(syllabus).forEach(([subject,data])=>{
-    const visible=data.chapters
-      .map(([cls,name,extra])=>({
-        subject,
-        cls,
-        name,
-        extra:!!extra
-      }))
-      .filter(isVisible);
-
-    if(!visible.length)return;
-
-    const heading=document.createElement("div");
-    heading.className="subject-heading";
-
-    heading.innerHTML=`
-      <h2>
-        <span class="subject-icon">${data.icon}</span>${subject}
-      </h2>
-      <span>${visible.length} chapters / topics</span>
-    `;
-
-    main.appendChild(heading);
-
-    if(subject==="English Proficiency" ||
-       subject==="Logical Reasoning"){
-      const section=document.createElement("div");
-      section.className="class-section";
-      section.appendChild(createTable(visible));
-      main.appendChild(section);
-      return;
-    }
-
-    ["11","12"].forEach(cls=>{
-      const chapters=visible.filter(
-        chapter=>chapter.cls===cls
-      );
-
-      if(!chapters.length)return;
-
-      const section=document.createElement("div");
-      section.className="class-section";
-
-      const classHeading=document.createElement("div");
-      classHeading.className="class-heading";
-      classHeading.textContent=`Class ${cls}`;
-
-      section.appendChild(classHeading);
-      section.appendChild(createTable(chapters));
-      main.appendChild(section);
-    });
-  });
-
-  if(!main.children.length){
-    const empty=document.createElement("div");
-    empty.className="subject-empty";
-    empty.textContent=
-      "No matching chapters found. Try another filter or search.";
-    main.appendChild(empty);
-  }
-
-  updateDashboard();
+function createCheckbox(module,index,row){
+  const td=document.createElement("td"); td.className="checkbox-cell";
+  const checkbox=document.createElement("input"); checkbox.type="checkbox"; checkbox.checked=!!getModuleProgress(module)[index];
+  checkbox.setAttribute("aria-label",`${module.subject}: ${module.parent} — ${module.name} - ${tasks[index]}`); checkbox.title=tasks[index];
+  checkbox.addEventListener("change",()=>{const updated=getModuleProgress(module).slice(); updated[index]=checkbox.checked; progress[module.key]=updated; saveProgress(); row.classList.toggle("completed-row",updated.every(Boolean)); updateDashboard(); refreshParent(module.parent, module.subject, module.cls); showToast(updated.every(Boolean)?"Module completed!":"Progress saved!");});
+  td.appendChild(checkbox); return td;
 }
-
-function createTable(chapters){
-  const wrap=document.createElement("div");
-  wrap.className="table-wrap";
-
-  const table=document.createElement("table");
-
-  table.innerHTML=`
-    <thead>
-      <tr>
-        <th>Chapter / Topic</th>
-        <th>One Shot</th>
-        <th>Ex 1</th>
-        <th>4A</th>
-        <th>4B</th>
-        <th>PYQs + DPPs (12th)</th>
-      </tr>
-    </thead>
-    <tbody></tbody>
-  `;
-
+function refreshParent(parent,subject,cls){
+  const group=parentGroups.find(item=>item.name===parent&&item.subject===subject&&item.cls===cls); if(!group)return;
+  const stats=getParentStats(group); const row=document.querySelector(`[data-parent-key="${CSS.escape(getKey(subject,cls,parent))}"]`); if(!row)return;
+  const percent=row.querySelector(".parent-percent"), fill=row.querySelector(".parent-mini-fill"); if(percent)percent.textContent=stats.percent+"%"; if(fill)fill.style.width=stats.percentValue+"%";
+}
+function toggleGroup(row,group,force){
+  const open=force===undefined?!row.classList.contains("open"):force; row.classList.toggle("open",open);
+  row.querySelector(".accordion-chevron").textContent=open?"▾":"▸";
+  row.parentElement.querySelectorAll(`[data-module-parent="${CSS.escape(getKey(group.subject,group.cls,group.name))}"]`).forEach(moduleRow=>moduleRow.classList.toggle("visible",open));
+}
+function createAccordionTable(groups){
+  const wrap=document.createElement("div"); wrap.className="table-wrap";
+  const table=document.createElement("table"); table.className="accordion-table";
+  table.innerHTML=`<thead><tr><th>NCERT Chapter / Allen Module</th><th>One Shot</th><th>Ex 1</th><th>4A</th><th>4B</th><th>PYQs</th></tr></thead><tbody></tbody>`;
   const tbody=table.querySelector("tbody");
-
-  chapters.forEach(chapter=>{
-    const row=document.createElement("tr");
-
-    const values=getChapterProgress(
-      chapter.subject,
-      chapter.cls,
-      chapter.name
-    );
-
-    const complete=values.every(Boolean);
-
-    if(complete){
-      row.classList.add("completed-row");
-    }
-
-    const first=document.createElement("td");
-    const name=document.createElement("div");
-
-    name.className="chapter-name";
-    name.textContent=chapter.name;
-
-    first.appendChild(name);
-
-    if(chapter.extra){
-      const meta=document.createElement("div");
-      meta.className="chapter-meta";
-
-      const badge=document.createElement("span");
-      badge.className="badge";
-      badge.textContent="BITSAT EXTRA";
-
-      meta.appendChild(badge);
-      first.appendChild(meta);
-    }
-
-    row.appendChild(first);
-
-    tasks.forEach((task,index)=>{
-      const td=document.createElement("td");
-      td.className="checkbox-cell";
-
-      const checkbox=document.createElement("input");
-      checkbox.type="checkbox";
-      checkbox.checked=!!values[index];
-
-      checkbox.setAttribute(
-        "aria-label",
-        `${chapter.subject}: ${chapter.name} - ${task}`
-      );
-
-      checkbox.title=task;
-
-      checkbox.addEventListener("change",()=>{
-        const key=getKey(
-          chapter.subject,
-          chapter.cls,
-          chapter.name
-        );
-
-        const updated=getChapterProgress(
-          chapter.subject,
-          chapter.cls,
-          chapter.name
-        ).slice();
-
-        updated[index]=checkbox.checked;
-        progress[key]=updated;
-
-        saveProgress();
-
-        const allDone=updated.every(Boolean);
-
-        row.classList.toggle("completed-row",allDone);
-
-        updateDashboard();
-
-        showToast(
-          allDone
-            ? "Chapter completed!"
-            : "Progress saved!"
-        );
-      });
-
-      td.appendChild(checkbox);
-      row.appendChild(td);
+  groups.forEach(group=>{
+    const parentRow=document.createElement("tr"); parentRow.className="accordion-parent-row"; parentRow.dataset.parentKey=getKey(group.subject,group.cls,group.name);
+    const stats=getParentStats(group); const first=document.createElement("td"); first.colSpan=1; first.className="accordion-parent-cell";
+    first.innerHTML=`<span class="accordion-chevron">▸</span><div class="parent-copy"><div class="parent-title"></div><div class="parent-meta"><span class="badge">${group.cls==="B"?"BITSAT":`Class ${group.cls}`}</span>${group.extra?'<span class="badge">BITSAT EXTRA</span>':''}</div></div><div class="parent-progress"><span class="parent-percent">${stats.percent}%</span><span class="parent-mini-track"><span class="parent-mini-fill" style="width:${stats.percentValue}%"></span></span></div>`;
+    first.querySelector(".parent-title").textContent=group.name; parentRow.appendChild(first);
+    for(let i=0;i<5;i++){const td=document.createElement("td");td.className="checkbox-cell";td.textContent=i===0?`${group.modules.length} modules`:"";if(i>0)td.textContent="";parentRow.appendChild(td);}
+    parentRow.addEventListener("click",()=>toggleGroup(parentRow,group)); tbody.appendChild(parentRow);
+    group.modules.forEach(module=>{
+      const row=document.createElement("tr"); row.className="module-row"; row.dataset.moduleParent=getKey(group.subject,group.cls,group.name);
+      const firstModule=document.createElement("td"); firstModule.className="module-name-cell";
+      firstModule.innerHTML='<div class="module-copy"><span class="module-indent"></span><span class="module-name"></span><span class="module-badge"></span></div>';
+      firstModule.querySelector(".module-name").textContent=module.name; firstModule.querySelector(".module-badge").textContent=module.badge; row.appendChild(firstModule);
+      const values=getModuleProgress(module); if(values.every(Boolean))row.classList.add("completed-row");
+      tasks.forEach((_,index)=>row.appendChild(createCheckbox(module,index,row))); tbody.appendChild(row);
     });
-
-    tbody.appendChild(row);
   });
-
-  wrap.appendChild(table);
-  return wrap;
+  wrap.appendChild(table); return wrap;
 }
-
-/* FILTERS */
-
-document.querySelectorAll(".filter").forEach(button=>{
-  button.addEventListener("click",()=>{
-    currentFilter=button.dataset.filter;
-
-    document.querySelectorAll(".filter").forEach(item=>{
-      item.classList.remove("active");
-    });
-
-    button.classList.add("active");
-    render();
+function render(){
+  const main=document.getElementById("syllabus"); main.innerHTML="";
+  Object.keys(syllabus).forEach(subject=>{
+    const groups=parentGroups.filter(group=>group.subject===subject&&isVisibleParent(group)); if(!groups.length)return;
+    const heading=document.createElement("div"); heading.className="subject-heading"; heading.innerHTML=`<h2><span class="subject-icon">${syllabus[subject].icon}</span>${subject}</h2><span>${groups.length} parent chapters</span>`; main.appendChild(heading);
+    ["11","12","B"].forEach(cls=>{const selected=groups.filter(group=>group.cls===cls);if(!selected.length)return;const section=document.createElement("div");section.className="class-section";const title=document.createElement("div");title.className="class-heading";title.textContent=cls==="B"?"BITSAT":`Class ${cls}`;section.appendChild(title);section.appendChild(createAccordionTable(selected));main.appendChild(section);});
   });
-});
-
-/* SEARCH */
-
-document.getElementById("searchInput")
-  .addEventListener("input",event=>{
-    searchTerm=event.target.value.trim().toLowerCase();
-    render();
-  });
-
-/* EXPORT */
-
-document.getElementById("exportBtn")
-  .addEventListener("click",()=>{
-    const backup={
-      app:"JEE + BITSAT Syllabus Tracker",
-      version:2,
-      exportedAt:new Date().toISOString(),
-      progress,
-      formulas: loadFormulas()
-    };
-
-    const blob=new Blob(
-      [JSON.stringify(backup,null,2)],
-      {type:"application/json"}
-    );
-
-    const url=URL.createObjectURL(blob);
-    const link=document.createElement("a");
-
-    link.href=url;
-    link.download="jee-bitsat-backup.json";
-    link.click();
-
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-
-    showToast("Tracker + Formula Book exported!");
-  });
-
-/* IMPORT */
-
-document.getElementById("importBtn")
-  .addEventListener("click",()=>{
-    document.getElementById("importFile").click();
-  });
-
-document.getElementById("importFile")
-  .addEventListener("change",async event=>{
-    const file=event.target.files[0];
-    if(!file)return;
-
-    try{
-      const parsed=JSON.parse(await file.text());
-      const imported=parsed.progress || parsed;
-      const importedFormulas=Array.isArray(parsed.formulas)?parsed.formulas:null;
-
-      if(
-        !imported ||
-        typeof imported!=="object" ||
-        Array.isArray(imported)
-      ){
-        throw new Error("Invalid format");
-      }
-
-      const valid={};
-
-      const knownKeys=new Set(
-        getAllEntries().map(item=>
-          getKey(item.subject,item.cls,item.name)
-        )
-      );
-
-      Object.entries(imported).forEach(([key,value])=>{
-        if(
-          knownKeys.has(key) &&
-          Array.isArray(value) &&
-          value.length===5
-        ){
-          valid[key]=value.map(v=>v===true);
-        }
-      });
-
-      if(!Object.keys(valid).length){
-        throw new Error("No valid progress found");
-      }
-
-      if(!confirm(
-        `Import progress for ${Object.keys(valid).length} chapters? Existing progress will be replaced.`
-      )){
-        event.target.value="";
-        return;
-      }
-
-      progress=valid;
-      saveProgress();
-      if(importedFormulas){
-        localStorage.setItem(FORMULA_STORAGE_KEY, JSON.stringify(importedFormulas));
-        formulas=loadFormulas();
-        renderFormulaBook();
-      }
-      render();
-
-      showToast(importedFormulas ? "Progress + formulas imported!" : "Progress imported successfully!");
-
-    }catch(error){
-      alert(
-        "Could not import this file. Please select a valid tracker JSON backup."
-      );
-    }
-
-    event.target.value="";
-  });
-
-/* RESET */
-
-document.getElementById("resetBtn")
-  .addEventListener("click",()=>{
-    if(!confirm(
-      "Reset ALL your syllabus progress? This cannot be undone unless you have exported a backup."
-    )){
-      return;
-    }
-
-    progress={};
-    saveProgress();
-    render();
-
-    showToast("Progress reset.");
-  });
-
-/* TOAST */
-
-let toastTimer;
-
-function showToast(message){
-  const toast=document.getElementById("toast");
-
-  toast.textContent=message;
-  toast.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer=setTimeout(()=>{
-    toast.classList.remove("show");
-  },2200);
+  if(!main.children.length){const empty=document.createElement("div");empty.className="accordion-empty";empty.textContent="No matching chapters found. Try another filter or search.";main.appendChild(empty);}
+  updateDashboard();
+  const expandAll=allAccordionsExpanded||!!searchTerm;if(expandAll)document.querySelectorAll(".accordion-parent-row").forEach(row=>{const group=parentGroups.find(item=>getKey(item.subject,item.cls,item.name)===row.dataset.parentKey);if(group)toggleGroup(row,group,true);});
 }
-
-/* INITIALIZE */
-
+document.querySelectorAll(".filter").forEach(button=>button.addEventListener("click",()=>{currentFilter=button.dataset.filter;document.querySelectorAll(".filter").forEach(item=>item.classList.remove("active"));button.classList.add("active");render();}));
+document.getElementById("searchInput").addEventListener("input",event=>{searchTerm=event.target.value.trim().toLowerCase();render();});
+document.getElementById("expandToggle").addEventListener("click",()=>{allAccordionsExpanded=!allAccordionsExpanded;document.getElementById("expandToggle").textContent=allAccordionsExpanded?"Collapse All":"Expand All";render();});
+document.getElementById("exportBtn").addEventListener("click",()=>{const backup={app:"JEE + BITSAT Syllabus Tracker",version:3,exportedAt:new Date().toISOString(),progress,formulas:loadFormulas()};const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="jee-bitsat-backup.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast("Tracker + Formula Book exported!");});
+document.getElementById("importBtn").addEventListener("click",()=>document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change",async event=>{const file=event.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());const imported=parsed.progress||parsed;const importedFormulas=Array.isArray(parsed.formulas)?parsed.formulas:null;if(!imported||typeof imported!=="object"||Array.isArray(imported))throw new Error("Invalid format");const valid={};Object.entries(imported).forEach(([key,value])=>{if(Array.isArray(value)&&value.length===5)valid[key]=value.map(v=>v===true);});if(!Object.keys(valid).length)throw new Error("No valid progress found");if(!confirm(`Import progress for ${Object.keys(valid).length} saved entries? Existing progress will be replaced.`)){event.target.value="";return;}progress=valid;saveProgress();migrateLegacyProgress();if(importedFormulas){localStorage.setItem(FORMULA_STORAGE_KEY,JSON.stringify(importedFormulas));formulas=loadFormulas();renderFormulaBook();}render();showToast(importedFormulas?"Progress + formulas imported!":"Progress imported successfully!");}catch(error){alert("Could not import this file. Please select a valid tracker JSON backup.");}event.target.value="";});
+document.getElementById("resetBtn").addEventListener("click",()=>{if(!confirm("Reset ALL your syllabus progress? This cannot be undone unless you have exported a backup."))return;progress={};saveProgress();render();showToast("Progress reset.");});
+let toastTimer;function showToast(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);}
 render();
+
 </script>
 
 <script>
@@ -1814,7 +1590,7 @@ window.addEventListener("load",()=>{renderFormulaBook();});
 </script>
 
 <script>
-/* CLOUD SYNC â€” localStorage remains the source of instant offline writes. */
+/* CLOUD SYNC — localStorage remains the source of instant offline writes. */
 (function(){
   const PIN_KEY = "jee_bitsat_sync_pin_v1";
   const pinInput = document.getElementById("syncPinInput");
@@ -1872,7 +1648,7 @@ window.addEventListener("load",()=>{renderFormulaBook();});
   }
   async function syncNow(){
     if(syncing) return;
-    syncing = true; setStatus("waking", "ðŸŸ¡ Waking Cloud...");
+    syncing = true; setStatus("waking", "🟡 Waking Cloud...");
     try{
       const response = await request("/api/sync", {method:"GET"});
       if(!response.ok) throw new Error("sync unavailable");
@@ -1886,14 +1662,14 @@ window.addEventListener("load",()=>{renderFormulaBook();});
       render(); renderFormulaBook();
       const saved = await request("/api/sync", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(merged)});
       if(!saved.ok) throw new Error("save unavailable");
-      setStatus("synced", "ðŸŸ¢ Cloud Synced");
+      setStatus("synced", "🟢 Cloud Synced");
     }catch(error){
-      setStatus("", "âšª Offline Safe Mode");
+      setStatus("", "⚪ Offline Safe Mode");
     }finally{ syncing=false; }
   }
   function scheduleSync(){
     clearTimeout(saveTimer);
-    setStatus("waking", "ðŸŸ¡ Waking Cloud...");
+    setStatus("waking", "🟡 Waking Cloud...");
     saveTimer=setTimeout(syncNow, 1500);
   }
   const originalSaveProgress = saveProgress;
@@ -1903,7 +1679,7 @@ window.addEventListener("load",()=>{renderFormulaBook();});
   pinInput.addEventListener("change", ()=>{ pin(); scheduleSync(); });
   syncButton.addEventListener("click", syncNow);
   window.addEventListener("online", syncNow);
-  window.addEventListener("offline", ()=>setStatus("", "âšª Offline Safe Mode"));
+  window.addEventListener("offline", ()=>setStatus("", "⚪ Offline Safe Mode"));
   syncNow();
 })();
 </script>
