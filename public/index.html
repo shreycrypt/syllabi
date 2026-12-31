@@ -1268,7 +1268,7 @@ function createCheckbox(module,index,row){
   const td=document.createElement("td"); td.className="checkbox-cell";
   const checkbox=document.createElement("input"); checkbox.type="checkbox"; checkbox.checked=!!getModuleProgress(module)[index];
   checkbox.setAttribute("aria-label",`${module.subject}: ${module.parent} — ${module.name} - ${tasks[index]}`); checkbox.title=tasks[index];
-  checkbox.addEventListener("change",()=>{const updated=getModuleProgress(module).slice(); updated[index]=checkbox.checked; progress[module.key]=updated; saveProgress(); row.classList.toggle("completed-row",updated.every(Boolean)); updateDashboard(); refreshParent(module.parent, module.subject, module.cls); showToast(updated.every(Boolean)?"Module completed!":"Progress saved!");});
+  checkbox.addEventListener("change",()=>{const updated=getModuleProgress(module).slice(); updated[index]=checkbox.checked; progress[module.key]=updated; if(window.markProgressOverride)window.markProgressOverride(module.key); saveProgress(); row.classList.toggle("completed-row",updated.every(Boolean)); updateDashboard(); refreshParent(module.parent, module.subject, module.cls); showToast(updated.every(Boolean)?"Module completed!":"Progress saved!");});
   td.appendChild(checkbox); return td;
 }
 function refreshParent(parent,subject,cls){
@@ -1600,6 +1600,8 @@ window.addEventListener("load",()=>{renderFormulaBook();});
   pinInput.value = storedPin;
   let saveTimer;
   let syncing = false;
+  const pendingOverrides = new Set();
+  window.markProgressOverride = key => pendingOverrides.add(key);
 
   function setStatus(kind, text){
     status.className = "cloud-status" + (kind ? " " + kind : "");
@@ -1658,11 +1660,13 @@ window.addEventListener("load",()=>{renderFormulaBook();});
         progress: mergeProgress(local.progress, cloud.progress || {}),
         formulas: mergeFormulas(local.formulas, cloud.formulas || [])
       };
+      pendingOverrides.forEach(key=>{ if(Array.isArray(local.progress && local.progress[key])) merged.progress[key]=local.progress[key].slice(); });
       writeLocal(merged); progress=merged.progress; formulas=merged.formulas;
       migrateLegacyProgress();
       render(); renderFormulaBook();
       const saved = await request("/api/sync", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(merged)});
       if(!saved.ok) throw new Error("save unavailable");
+      pendingOverrides.clear();
       setStatus("synced", "🟢 Cloud Synced");
     }catch(error){
       setStatus("", "⚪ Offline Safe Mode");
