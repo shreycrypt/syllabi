@@ -1659,6 +1659,7 @@ window.addEventListener("load",()=>{renderFormulaBook();});
         formulas: mergeFormulas(local.formulas, cloud.formulas || [])
       };
       writeLocal(merged); progress=merged.progress; formulas=merged.formulas;
+      migrateLegacyProgress();
       render(); renderFormulaBook();
       const saved = await request("/api/sync", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(merged)});
       if(!saved.ok) throw new Error("save unavailable");
