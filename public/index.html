@@ -817,6 +817,89 @@ footer {
 .accordion-empty{padding:28px;text-align:center;color:var(--secondary);border:1px solid var(--border);border-radius:16px;background:var(--surface)}
 @media(max-width:650px){.accordion-toolbar{width:100%;align-items:stretch}.expand-toggle{width:100%}.accordion-table{min-width:760px}.accordion-parent-cell{min-width:290px}.parent-progress{min-width:120px}.parent-mini-track{width:62px}.module-name-cell{padding-left:34px!important}}
 
+/* QA POLISH — animated bars, mastery, revision, countdown, mobile */
+.progress-fill,.mini-fill,.parent-mini-fill,.module-mini-fill{position:relative;overflow:hidden;transition:width .45s cubic-bezier(0.22,1,0.36,1);will-change:width}
+.progress-fill::after,.mini-fill::after,.parent-mini-fill::after,.module-mini-fill::after{content:"";position:absolute;top:0;bottom:0;left:0;width:58%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.48) 50%,transparent 100%);transform:translateX(-190%);animation:barShimmer 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes barShimmer{0%,58%{transform:translateX(-190%)}100%{transform:translateX(270%)}}
+.module-progress{display:inline-flex;align-items:center;gap:7px;margin-left:auto}
+.module-percent{font-size:10px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;min-width:43px;text-align:right}
+.module-mini-track{width:78px;height:4px;background:rgba(255,255,255,.09);border-radius:100px;overflow:hidden}
+.module-mini-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:100px;box-shadow:0 0 8px rgba(48,209,88,.25)}
+.module-copy{flex-wrap:wrap;min-width:0;gap:7px 9px}
+.module-name{overflow-wrap:anywhere;min-width:0}
+.revision-star{border:0;background:transparent;color:rgba(255,255,255,.22);font-size:15px;line-height:1;padding:1px 4px;border-radius:7px;transition:color .2s ease,transform .2s ease,background .2s ease}
+.revision-star:hover{color:#ffd166;transform:scale(1.15);background:rgba(255,209,102,.08)}
+.revision-star.active{color:#ffd166;text-shadow:0 0 10px rgba(255,209,102,.45)}
+.module-row.revision-flagged{background:rgba(255,209,102,.035)}
+.mastered-badge{display:none;align-items:center;gap:3px;border:1px solid rgba(48,209,88,.34);background:rgba(48,209,88,.12);color:#8ce8a3;border-radius:100px;font-size:9px;font-weight:750;padding:3px 8px;white-space:nowrap;letter-spacing:.15px}
+.mastered .mastered-badge{display:inline-flex}
+.accordion-parent-row.mastered{background:rgba(48,209,88,.05)}
+.accordion-parent-row.mastered .accordion-parent-cell{box-shadow:inset 0 0 0 1px rgba(48,209,88,.28),0 0 16px rgba(48,209,88,.10);border-radius:12px}
+.module-row.mastered{background:rgba(48,209,88,.045)}
+.module-row.mastered .module-name-cell{box-shadow:inset 0 0 0 1px rgba(48,209,88,.24),inset 0 0 14px rgba(48,209,88,.08);border-radius:10px}
+.module-row.mastered .module-name{color:#b8e4c5}
+.parent-module-count{display:none;align-items:center;font-size:9px;font-weight:650;color:var(--secondary);border:1px solid var(--border);border-radius:100px;padding:4px 8px;white-space:nowrap}
+.status-filters{display:flex;flex-wrap:wrap;gap:7px;margin:-14px 0 24px}
+.status-chip{border:1px solid var(--border);background:rgba(28,28,30,.68);color:var(--secondary);padding:7px 12px;border-radius:100px;font-size:10.5px;font-weight:650;transition:background .25s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.status-chip:hover{color:white;border-color:var(--border-strong)}
+.status-chip:active{transform:scale(.96)}
+.status-chip.active{background:var(--blue-soft);color:#b7d9ff;border-color:rgba(10,132,255,.4)}
+.exam-countdown{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px;position:relative}
+.exam-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:rgba(28,28,30,.72);color:var(--text);font-size:10.5px;font-weight:650;padding:7px 11px;border-radius:100px;transition:border-color .2s ease,background .2s ease}
+.exam-pill:hover{border-color:var(--border-strong);background:var(--surface-hover)}
+.exam-pill strong{color:#b7d9ff;font-weight:750}
+.exam-editor{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.exam-editor[hidden]{display:none}
+.exam-editor select,.exam-editor input{background:#1c1c1e;border:1px solid var(--border);color:var(--text);border-radius:100px;padding:7px 10px;font-size:10.5px;outline:none;min-width:0}
+.exam-editor select:focus,.exam-editor input:focus{border-color:var(--blue)}
+.exam-editor .btn{padding:7px 11px;font-size:10.5px}
+.formula-equation{max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.formula-equation .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:0;padding:2px 0}
+.formula-card{min-width:0}
+.formula-preview{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:650px){
+  .toolbar{gap:12px}
+  .status-filters{margin:-8px 0 22px}
+  .table-wrap{overflow:visible;border-radius:16px;background:transparent;border:0;box-shadow:none}
+  .accordion-table{display:block;width:100%;min-width:0;border-collapse:separate}
+  .accordion-table thead{display:none}
+  .accordion-table tbody{display:block;width:100%}
+  .accordion-parent-row{display:block;width:100%;border:1px solid var(--border);border-radius:14px;background:var(--surface);margin-bottom:9px;overflow:hidden}
+  .accordion-parent-row td{padding:0;border:0}
+  .accordion-parent-row .checkbox-cell{display:none!important}
+  .accordion-parent-cell{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-width:0;width:100%;padding:13px 12px!important;box-sizing:border-box}
+  .parent-copy{flex:1 1 160px;min-width:0}
+  .parent-title{overflow-wrap:anywhere;line-height:1.35}
+  .parent-meta{gap:5px;margin-top:6px}
+  .parent-module-count{display:inline-flex}
+  .parent-progress{width:100%;min-width:0;justify-content:space-between;gap:10px;flex:1 1 100%}
+  .parent-mini-track{flex:1;width:auto;max-width:none}
+  .accordion-parent-row.mastered{border-color:rgba(48,209,88,.32)}
+  .accordion-parent-row.mastered .accordion-parent-cell{box-shadow:none;border-radius:0}
+  .module-row{display:none;width:100%;border-top:1px solid rgba(255,255,255,.07);border-left:1px solid var(--border);border-right:1px solid var(--border);background:rgba(0,0,0,.22)}
+  .module-row.visible{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px 4px;align-items:center;padding:12px 11px 12px 22px;box-sizing:border-box}
+  .module-row td{display:block;border:0;padding:0!important;min-width:0}
+  .module-name-cell{grid-column:1/-1;width:100%}
+  .module-copy{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:0;width:100%}
+  .module-indent{flex:0 0 10px}
+  .module-name{flex:1 1 140px;min-width:0;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+  .module-badge{font-size:8px;padding:2px 6px}
+  .module-progress{flex:1 1 100%;margin-left:0;justify-content:flex-start;min-width:0}
+  .module-mini-track{flex:1;width:auto;max-width:190px}
+  .module-row .checkbox-cell{display:flex!important;flex-direction:column;align-items:center;gap:5px;width:auto;padding:2px 0!important;text-align:center}
+  .module-row .checkbox-cell::after{content:attr(data-label);font-size:9px;line-height:1;color:var(--secondary);white-space:nowrap}
+  .module-row.mastered .module-name-cell{box-shadow:none;border-radius:0;border-left:2px solid rgba(48,209,88,.5);padding-left:8px!important}
+  .module-row:last-child{border-radius:0 0 14px 14px}
+  .accordion-parent-row:has(+ .module-row.visible), .accordion-parent-row.open{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0}
+  .module-row{border-bottom:0;margin-bottom:0}
+  .module-row + .accordion-parent-row{margin-top:9px}
+  .module-row.visible:last-child{border-bottom:1px solid var(--border);border-radius:0 0 14px 14px}
+  .accordion-parent-row.open:has(+ .module-row:not(.visible)){border-radius:14px;margin-bottom:9px}
+  .exam-countdown{margin-top:13px}
+  .exam-editor{width:100%}
+  .exam-editor input{flex:1 1 130px}
+}
+
 </style>
 </head>
 
@@ -884,6 +967,16 @@ footer {
     <span>Every completed task moves you forward.</span>
     <span id="remainingCount">0 remaining</span>
   </div>
+
+  <div class="exam-countdown" id="examCountdown">
+    <button type="button" class="exam-pill" id="examPill" aria-expanded="false">🎯 Set exam date</button>
+    <div class="exam-editor" id="examEditor" hidden>
+      <select id="examType" aria-label="Exam"><option>JEE Main</option><option>BITSAT</option></select>
+      <input type="date" id="examDate" aria-label="Target exam date">
+      <button type="button" class="btn primary" id="examSaveBtn">Save</button>
+      <button type="button" class="btn" id="examClearBtn">Clear</button>
+    </div>
+  </div>
 </section>
 
 <div class="subject-progress" id="subjectProgress"></div>
@@ -905,7 +998,16 @@ footer {
 
   <div class="accordion-toolbar">
     <button class="btn expand-toggle" id="expandToggle" type="button">Expand All</button>
+    <button class="btn expand-toggle" id="collapseToggle" type="button">Collapse All</button>
   </div>
+</div>
+
+<div class="status-filters" role="group" aria-label="Quick status filters">
+  <button class="status-chip active" data-status="all" type="button">All</button>
+  <button class="status-chip" data-status="progress" type="button">In Progress</button>
+  <button class="status-chip" data-status="notstarted" type="button">Not Started</button>
+  <button class="status-chip" data-status="completed" type="button">Completed</button>
+  <button class="status-chip" data-status="revision" type="button">★ Needs Revision</button>
 </div>
 
 <main id="syllabus"></main>
@@ -1096,8 +1198,12 @@ const tasks = ["One Shot","Ex 1","4A","4B","PYQs"];
 const STORAGE_KEY = "jee_bitsat_syllabus_tracker_v1";
 let progress = loadProgress();
 let currentFilter = "all";
+let currentStatusFilter = "all";
 let searchTerm = "";
 let allAccordionsExpanded = false;
+const EXAM_STORAGE_KEY = "jee_bitsat_exam_target_v1";
+const REVISION_PREFIX = "revision|||";
+let examTarget = loadExamTarget();
 
 function loadProgress(){
   try{ const saved=localStorage.getItem(STORAGE_KEY); return saved?JSON.parse(saved):{}; }
@@ -1118,6 +1224,25 @@ function getModuleProgress(module){
   const stored=progress[module.key];
   if(!Array.isArray(stored)||stored.length!==5)return [false,false,false,false,false];
   return stored.map(value=>value===true);
+}
+function getRevisionKey(module){ return REVISION_PREFIX+module.key; }
+function isRevision(module){
+  const stored=progress[getRevisionKey(module)];
+  return Array.isArray(stored)&&stored.length===5&&stored[0]===true;
+}
+function loadExamTarget(){
+  try{ const saved=JSON.parse(localStorage.getItem(EXAM_STORAGE_KEY)||"null"); return saved&&saved.date?{type:saved.type||"JEE Main",date:saved.date}:null; }
+  catch(error){ return null; }
+}
+function setBarWidth(el,percentValue){
+  if(!el)return;
+  const target=Math.max(0,Math.min(100,Number(percentValue)||0))+"%";
+  if(!el.dataset.barInit){
+    el.dataset.barInit="1";
+    el.style.width="0%";
+    void el.offsetWidth;
+    requestAnimationFrame(()=>{ el.style.width=target; });
+  } else if(el.style.width!==target){ el.style.width=target; }
 }
 
 const ALLEN_BADGE = "Allen Module";
@@ -1241,8 +1366,18 @@ function isVisibleParent(group){
   if(currentFilter==="11"&&group.cls!=="11")return false;
   if(currentFilter==="12"&&group.cls!=="12")return false;
   if(currentFilter==="extra"&&!group.extra&&!group.modules.some(module=>module.extra))return false;
-  const haystack=[group.subject,group.name,...group.modules.map(module=>module.name)].join(" ").toLowerCase();
-  return !searchTerm||haystack.includes(searchTerm);
+  if(searchTerm){
+    const haystack=[group.subject,group.name,...group.modules.map(module=>module.name)].join(" ").toLowerCase();
+    if(!haystack.includes(searchTerm))return false;
+  }
+  if(currentStatusFilter==="revision")return group.modules.some(isRevision);
+  if(currentStatusFilter==="progress"||currentStatusFilter==="notstarted"||currentStatusFilter==="completed"){
+    const p=getParentStats(group).percentValue;
+    if(currentStatusFilter==="progress")return p>0&&p<100;
+    if(currentStatusFilter==="notstarted")return p===0;
+    return p>=100;
+  }
+  return true;
 }
 function getStats(entries){
   let done=0; const total=entries.length*5;
@@ -1254,27 +1389,65 @@ function updateDashboard(){
   const overall=getStats(getAllEntries());
   document.getElementById("overallPercent").textContent=overall.percent+"%";
   document.getElementById("overallCount").textContent=`${overall.done} / ${overall.total} tasks`;
-  document.getElementById("overallBar").style.width=overall.percentValue+"%";
+  setBarWidth(document.getElementById("overallBar"),overall.percentValue);
   document.getElementById("remainingCount").textContent=`${overall.total-overall.done} remaining`;
-  const container=document.getElementById("subjectProgress"); container.innerHTML="";
-  Object.keys(syllabus).forEach(subject=>{
+  const container=document.getElementById("subjectProgress");
+  const subjects=Object.keys(syllabus);
+  if(container.children.length!==subjects.length){
+    container.innerHTML="";
+    subjects.forEach(subject=>{
+      const card=document.createElement("div"); card.className="progress-card"; card.dataset.subject=subject;
+      card.innerHTML=`<div class="progress-card-top"><strong>${syllabus[subject].icon} ${subject}</strong><span class="percent"></span></div><div class="mini-track"><div class="mini-fill"></div></div><div class="progress-detail"></div>`;
+      container.appendChild(card);
+    });
+  }
+  subjects.forEach(subject=>{
     const entries=getAllEntries().filter(entry=>entry.subject===subject);
-    const stats=getStats(entries); const card=document.createElement("div"); card.className="progress-card";
-    card.innerHTML=`<div class="progress-card-top"><strong>${syllabus[subject].icon} ${subject}</strong><span class="percent">${stats.percent}%</span></div><div class="mini-track"><div class="mini-fill" style="width:${stats.percentValue}%"></div></div><div class="progress-detail">${stats.done} / ${stats.total} tasks</div>`;
-    container.appendChild(card);
+    const stats=getStats(entries);
+    const card=[...container.children].find(c=>c.dataset.subject===subject); if(!card)return;
+    card.querySelector(".percent").textContent=stats.percent+"%";
+    setBarWidth(card.querySelector(".mini-fill"),stats.percentValue);
+    card.querySelector(".progress-detail").textContent=`${stats.done} / ${stats.total} tasks`;
   });
+  updateExamCountdown(overall);
+}
+function updateExamCountdown(overall){
+  const pill=document.getElementById("examPill"); if(!pill)return;
+  if(!examTarget||!examTarget.date){ pill.textContent="🎯 Set exam date"; return; }
+  const target=new Date(examTarget.date+"T00:00:00");
+  const today=new Date(); today.setHours(0,0,0,0);
+  const days=Math.ceil((target-today)/86400000);
+  const remaining=Math.max(0,overall.total-overall.done);
+  let timing;
+  if(Number.isNaN(days)) timing="Set a valid date";
+  else if(days<0) timing="Date passed";
+  else if(days===0) timing="Today";
+  else timing=`${days} day${days===1?"":"s"} left`;
+  const pace=remaining===0?"All tasks done 🎉":`${(remaining/Math.max(days,1)).toFixed(1)} tasks/day`;
+  pill.textContent=`🎯 ${examTarget.type||"JEE Main"} · ${timing} · ${pace}`;
 }
 function createCheckbox(module,index,row){
-  const td=document.createElement("td"); td.className="checkbox-cell";
+  const td=document.createElement("td"); td.className="checkbox-cell"; td.dataset.label=tasks[index];
   const checkbox=document.createElement("input"); checkbox.type="checkbox"; checkbox.checked=!!getModuleProgress(module)[index];
   checkbox.setAttribute("aria-label",`${module.subject}: ${module.parent} — ${module.name} - ${tasks[index]}`); checkbox.title=tasks[index];
-  checkbox.addEventListener("change",()=>{const updated=getModuleProgress(module).slice(); updated[index]=checkbox.checked; progress[module.key]=updated; if(window.markProgressOverride)window.markProgressOverride(module.key); saveProgress(); row.classList.toggle("completed-row",updated.every(Boolean)); updateDashboard(); refreshParent(module.parent, module.subject, module.cls); showToast(updated.every(Boolean)?"Module completed!":"Progress saved!");});
+  checkbox.addEventListener("change",()=>{
+    const updated=getModuleProgress(module).slice(); updated[index]=checkbox.checked; progress[module.key]=updated;
+    if(window.markProgressOverride)window.markProgressOverride(module.key);
+    saveProgress();
+    const done=updated.filter(Boolean).length; const complete=done===5; const percent=done/5*100;
+    row.classList.toggle("completed-row",complete); row.classList.toggle("mastered",complete);
+    const fill=row.querySelector(".module-mini-fill"), pct=row.querySelector(".module-percent");
+    if(fill)setBarWidth(fill,percent); if(pct)pct.textContent=percent.toFixed(2)+"%";
+    updateDashboard(); refreshParent(module.parent,module.subject,module.cls);
+    showToast(complete?"Module completed! ✓":"Progress saved!");
+  });
   td.appendChild(checkbox); return td;
 }
 function refreshParent(parent,subject,cls){
   const group=parentGroups.find(item=>item.name===parent&&item.subject===subject&&item.cls===cls); if(!group)return;
   const stats=getParentStats(group); const row=document.querySelector(`[data-parent-key="${CSS.escape(getKey(subject,cls,parent))}"]`); if(!row)return;
-  const percent=row.querySelector(".parent-percent"), fill=row.querySelector(".parent-mini-fill"); if(percent)percent.textContent=stats.percent+"%"; if(fill)fill.style.width=stats.percentValue+"%";
+  const percent=row.querySelector(".parent-percent"), fill=row.querySelector(".parent-mini-fill"); if(percent)percent.textContent=stats.percent+"%"; if(fill)setBarWidth(fill,stats.percentValue);
+  row.classList.toggle("mastered",stats.total>0&&stats.done===stats.total);
 }
 function toggleGroup(row,group,force){
   const open=force===undefined?!row.classList.contains("open"):force; row.classList.toggle("open",open);
@@ -1288,17 +1461,40 @@ function createAccordionTable(groups){
   const tbody=table.querySelector("tbody");
   groups.forEach(group=>{
     const parentRow=document.createElement("tr"); parentRow.className="accordion-parent-row"; parentRow.dataset.parentKey=getKey(group.subject,group.cls,group.name);
-    const stats=getParentStats(group); const first=document.createElement("td"); first.colSpan=1; first.className="accordion-parent-cell";
-    first.innerHTML=`<span class="accordion-chevron">▸</span><div class="parent-copy"><div class="parent-title"></div><div class="parent-meta"><span class="badge">${group.cls==="B"?"BITSAT":`Class ${group.cls}`}</span>${group.extra?'<span class="badge">BITSAT EXTRA</span>':''}</div></div><div class="parent-progress"><span class="parent-percent">${stats.percent}%</span><span class="parent-mini-track"><span class="parent-mini-fill" style="width:${stats.percentValue}%"></span></span></div>`;
-    first.querySelector(".parent-title").textContent=group.name; parentRow.appendChild(first);
-    for(let i=0;i<5;i++){const td=document.createElement("td");td.className="checkbox-cell";td.textContent=i===0?`${group.modules.length} modules`:"";if(i>0)td.textContent="";parentRow.appendChild(td);}
+    const stats=getParentStats(group); const complete=stats.total>0&&stats.done===stats.total; if(complete)parentRow.classList.add("mastered");
+    const first=document.createElement("td"); first.colSpan=1; first.className="accordion-parent-cell";
+    first.innerHTML=`<span class="accordion-chevron">▸</span><div class="parent-copy"><div class="parent-title"></div><div class="parent-meta"><span class="badge">${group.cls==="B"?"BITSAT":`Class ${group.cls}`}</span>${group.extra?'<span class="badge">BITSAT EXTRA</span>':''}<span class="parent-module-count">${group.modules.length} modules</span><span class="mastered-badge">✓ Mastered</span></div></div><div class="parent-progress"><span class="parent-percent">${stats.percent}%</span><span class="parent-mini-track"><span class="parent-mini-fill"></span></span></div>`;
+    first.querySelector(".parent-title").textContent=group.name;
+    setBarWidth(first.querySelector(".parent-mini-fill"),stats.percentValue);
+    parentRow.appendChild(first);
+    for(let i=0;i<5;i++){const td=document.createElement("td");td.className="checkbox-cell";td.textContent=i===0?`${group.modules.length} modules`:"";parentRow.appendChild(td);}
     parentRow.addEventListener("click",()=>toggleGroup(parentRow,group)); tbody.appendChild(parentRow);
     group.modules.forEach(module=>{
       const row=document.createElement("tr"); row.className="module-row"; row.dataset.moduleParent=getKey(group.subject,group.cls,group.name);
+      const values=getModuleProgress(module); const done=values.filter(Boolean).length; const complete=done===5; const flagged=isRevision(module);
+      if(complete)row.classList.add("completed-row","mastered");
+      if(flagged)row.classList.add("revision-flagged");
       const firstModule=document.createElement("td"); firstModule.className="module-name-cell";
-      firstModule.innerHTML='<div class="module-copy"><span class="module-indent"></span><span class="module-name"></span><span class="module-badge"></span></div>';
-      firstModule.querySelector(".module-name").textContent=module.name; firstModule.querySelector(".module-badge").textContent=module.badge; row.appendChild(firstModule);
-      const values=getModuleProgress(module); if(values.every(Boolean))row.classList.add("completed-row");
+      firstModule.innerHTML='<div class="module-copy"><span class="module-indent"></span><span class="module-name"></span><span class="module-badge"></span><button type="button" class="revision-star" title="Flag for revision">★</button><span class="module-progress"><span class="module-percent"></span><span class="module-mini-track"><span class="module-mini-fill"></span></span></span><span class="mastered-badge">✓ Mastered</span></div>';
+      firstModule.querySelector(".module-name").textContent=module.name;
+      firstModule.querySelector(".module-badge").textContent=module.badge;
+      const star=firstModule.querySelector(".revision-star");
+      star.classList.toggle("active",flagged); star.setAttribute("aria-pressed",String(flagged)); star.setAttribute("aria-label",`Flag ${module.name} for revision`);
+      star.addEventListener("click",event=>{
+        event.stopPropagation();
+        const next=!isRevision(module);
+        progress[getRevisionKey(module)]=[next,false,false,false,false];
+        if(window.markProgressOverride)window.markProgressOverride(getRevisionKey(module));
+        saveProgress();
+        row.classList.toggle("revision-flagged",next);
+        star.classList.toggle("active",next); star.setAttribute("aria-pressed",String(next));
+        showToast(next?"Marked for revision ★":"Removed from revision.");
+        if(currentStatusFilter==="revision")render();
+      });
+      const percent=done/5*100;
+      firstModule.querySelector(".module-percent").textContent=percent.toFixed(2)+"%";
+      setBarWidth(firstModule.querySelector(".module-mini-fill"),percent);
+      row.appendChild(firstModule);
       tasks.forEach((_,index)=>row.appendChild(createCheckbox(module,index,row))); tbody.appendChild(row);
     });
   });
@@ -1313,11 +1509,28 @@ function render(){
   });
   if(!main.children.length){const empty=document.createElement("div");empty.className="accordion-empty";empty.textContent="No matching chapters found. Try another filter or search.";main.appendChild(empty);}
   updateDashboard();
-  const expandAll=allAccordionsExpanded||!!searchTerm;if(expandAll)document.querySelectorAll(".accordion-parent-row").forEach(row=>{const group=parentGroups.find(item=>getKey(item.subject,item.cls,item.name)===row.dataset.parentKey);if(group)toggleGroup(row,group,true);});
+  const expandAll=allAccordionsExpanded||!!searchTerm||currentStatusFilter==="revision";if(expandAll)document.querySelectorAll(".accordion-parent-row").forEach(row=>{const group=parentGroups.find(item=>getKey(item.subject,item.cls,item.name)===row.dataset.parentKey);if(group)toggleGroup(row,group,true);});
 }
 document.querySelectorAll(".filter").forEach(button=>button.addEventListener("click",()=>{currentFilter=button.dataset.filter;document.querySelectorAll(".filter").forEach(item=>item.classList.remove("active"));button.classList.add("active");render();}));
+document.querySelectorAll(".status-chip").forEach(button=>button.addEventListener("click",()=>{currentStatusFilter=button.dataset.status;document.querySelectorAll(".status-chip").forEach(item=>item.classList.toggle("active",item===button));render();}));
 document.getElementById("searchInput").addEventListener("input",event=>{searchTerm=event.target.value.trim().toLowerCase();render();});
-document.getElementById("expandToggle").addEventListener("click",()=>{allAccordionsExpanded=!allAccordionsExpanded;document.getElementById("expandToggle").textContent=allAccordionsExpanded?"Collapse All":"Expand All";render();});
+document.getElementById("expandToggle").addEventListener("click",()=>{allAccordionsExpanded=true;render();});
+document.getElementById("collapseToggle").addEventListener("click",()=>{allAccordionsExpanded=false;render();});
+const examPill=document.getElementById("examPill"), examEditor=document.getElementById("examEditor"), examType=document.getElementById("examType"), examDate=document.getElementById("examDate");
+function syncExamEditorValues(){ if(examTarget){examType.value=examTarget.type||"JEE Main";examDate.value=examTarget.date||"";} }
+examPill.addEventListener("click",()=>{const opening=examEditor.hidden; examEditor.hidden=!opening; examPill.setAttribute("aria-expanded",String(opening)); if(opening)syncExamEditorValues();});
+document.getElementById("examSaveBtn").addEventListener("click",()=>{if(!examDate.value){showToast("Pick an exam date first.");return;} examTarget={type:examType.value,date:examDate.value}; try{localStorage.setItem(EXAM_STORAGE_KEY,JSON.stringify(examTarget));}catch(e){} examEditor.hidden=true; examPill.setAttribute("aria-expanded","false"); updateDashboard(); showToast("Exam countdown saved!");});
+document.getElementById("examClearBtn").addEventListener("click",()=>{examTarget=null; try{localStorage.removeItem(EXAM_STORAGE_KEY);}catch(e){} examDate.value=""; examEditor.hidden=true; examPill.setAttribute("aria-expanded","false"); updateDashboard(); showToast("Exam countdown cleared.");});
+document.addEventListener("keydown",event=>{
+  const el=event.target; const tag=el&&el.tagName?el.tagName.toLowerCase():"";
+  const typing=tag==="input"||tag==="textarea"||tag==="select"||(el&&el.isContentEditable);
+  if(event.key==="/"&&!typing&&!event.ctrlKey&&!event.metaKey&&!event.altKey){
+    const modal=document.getElementById("formulaModal"); if(modal&&modal.classList.contains("open"))return;
+    const tracker=document.getElementById("trackerView");
+    const target=tracker&&!tracker.hidden?document.getElementById("searchInput"):document.getElementById("formulaSearch");
+    if(target){event.preventDefault();target.focus();}
+  }
+});
 document.getElementById("exportBtn").addEventListener("click",()=>{const backup={app:"JEE + BITSAT Syllabus Tracker",version:3,exportedAt:new Date().toISOString(),progress,formulas:loadFormulas()};const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="jee-bitsat-backup.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast("Tracker + Formula Book exported!");});
 document.getElementById("importBtn").addEventListener("click",()=>document.getElementById("importFile").click());
 document.getElementById("importFile").addEventListener("change",async event=>{const file=event.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());const imported=parsed.progress||parsed;const importedFormulas=Array.isArray(parsed.formulas)?parsed.formulas:null;if(!imported||typeof imported!=="object"||Array.isArray(imported))throw new Error("Invalid format");const valid={};Object.entries(imported).forEach(([key,value])=>{if(Array.isArray(value)&&value.length===5)valid[key]=value.map(v=>v===true);});if(!Object.keys(valid).length)throw new Error("No valid progress found");if(!confirm(`Import progress for ${Object.keys(valid).length} saved entries? Existing progress will be replaced.`)){event.target.value="";return;}progress=valid;saveProgress();migrateLegacyProgress();if(importedFormulas){localStorage.setItem(FORMULA_STORAGE_KEY,JSON.stringify(importedFormulas));formulas=loadFormulas();renderFormulaBook();}render();showToast(importedFormulas?"Progress + formulas imported!":"Progress imported successfully!");}catch(error){alert("Could not import this file. Please select a valid tracker JSON backup.");}event.target.value="";});
@@ -1571,6 +1784,7 @@ document.getElementById("addFormulaBtn").addEventListener("click",()=>{refreshNe
 document.getElementById("newFormulaSubject").addEventListener("change",refreshNewChapterOptions);
 document.getElementById("cancelFormula").addEventListener("click",()=>modal.classList.remove("open"));
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))modal.classList.remove("open");});
 document.getElementById("newFormulaLatex").addEventListener("input",e=>{
   const preview=document.getElementById("formulaPreview");preview.innerHTML="";
   renderMath(preview,e.target.value.trim()||"\\text{Your formula preview will appear here}");
@@ -1600,8 +1814,10 @@ window.addEventListener("load",()=>{renderFormulaBook();});
   pinInput.value = storedPin;
   let saveTimer;
   let syncing = false;
+  let syncQueued = false;
+  let overrideVersion = 0;
   const pendingOverrides = new Set();
-  window.markProgressOverride = key => pendingOverrides.add(key);
+  window.markProgressOverride = key => { pendingOverrides.add(key); overrideVersion++; };
 
   function setStatus(kind, text){
     status.className = "cloud-status" + (kind ? " " + kind : "");
@@ -1649,8 +1865,9 @@ window.addEventListener("load",()=>{renderFormulaBook();});
     }finally{ clearTimeout(timeout); }
   }
   async function syncNow(){
-    if(syncing) return;
-    syncing = true; setStatus("waking", "🟡 Waking Cloud...");
+    if(syncing){ syncQueued = true; return; }
+    syncing = true; let failed = false; let versionAtMerge = overrideVersion;
+    setStatus("waking", "🟡 Waking Cloud...");
     try{
       const response = await request("/api/sync", {method:"GET"});
       if(!response.ok) throw new Error("sync unavailable");
@@ -1661,16 +1878,21 @@ window.addEventListener("load",()=>{renderFormulaBook();});
         formulas: mergeFormulas(local.formulas, cloud.formulas || [])
       };
       pendingOverrides.forEach(key=>{ if(Array.isArray(local.progress && local.progress[key])) merged.progress[key]=local.progress[key].slice(); });
+      versionAtMerge = overrideVersion;
       writeLocal(merged); progress=merged.progress; formulas=merged.formulas;
       migrateLegacyProgress();
       render(); renderFormulaBook();
       const saved = await request("/api/sync", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(merged)});
       if(!saved.ok) throw new Error("save unavailable");
-      pendingOverrides.clear();
+      if(overrideVersion === versionAtMerge) pendingOverrides.clear();
       setStatus("synced", "🟢 Cloud Synced");
     }catch(error){
+      failed = true;
       setStatus("", "⚪ Offline Safe Mode");
-    }finally{ syncing=false; }
+    }finally{
+      syncing = false;
+      if(syncQueued || (!failed && overrideVersion !== versionAtMerge)){ syncQueued = false; scheduleSync(); }
+    }
   }
   function scheduleSync(){
     clearTimeout(saveTimer);
