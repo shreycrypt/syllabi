@@ -35,13 +35,16 @@ function requireAuth(req, res, next) {
 
 async function getState() {
   const result = await pool.query(
-    'SELECT progress, formulas FROM app_state WHERE id = $1',
+    'SELECT progress, formulas, mocks, exams FROM app_state WHERE id = $1',
     ['default']
   );
-  if (!result.rows.length) return { progress: {}, formulas: [], empty: true };
+  if (!result.rows.length) return { progress: {}, formulas: [], mocks: [], exams: [], empty: true };
+  const row = result.rows[0];
   return {
-    progress: result.rows[0].progress || {},
-    formulas: Array.isArray(result.rows[0].formulas) ? result.rows[0].formulas : [],
+    progress: row.progress || {},
+    formulas: Array.isArray(row.formulas) ? row.formulas : [],
+    mocks: Array.isArray(row.mocks) ? row.mocks : [],
+    exams: Array.isArray(row.exams) ? row.exams : [],
     empty: false,
   };
 }
@@ -58,19 +61,29 @@ app.get('/api/sync', requireAuth, async (req, res) => {
 app.post('/api/sync', requireAuth, async (req, res) => {
   const progress = req.body && req.body.progress;
   const formulas = req.body && req.body.formulas;
+  const mocks = req.body && Array.isArray(req.body.mocks) ? req.body.mocks : null;
+  const exams = req.body && Array.isArray(req.body.exams) ? req.body.exams : null;
   if (!progress || typeof progress !== 'object' || Array.isArray(progress) || !Array.isArray(formulas)) {
     return res.status(400).json({ error: 'progress must be an object and formulas must be an array' });
   }
 
   try {
     await pool.query(
-      `INSERT INTO app_state (id, progress, formulas, updated_at)
-       VALUES ($1, $2::jsonb, $3::jsonb, NOW())
+      `INSERT INTO app_state (id, progress, formulas, mocks, exams, updated_at)
+       VALUES ($1, $2::jsonb, $3::jsonb, COALESCE($4::jsonb, '[]'::jsonb), COALESCE($5::jsonb, '[]'::jsonb), NOW())
        ON CONFLICT (id) DO UPDATE SET
          progress = EXCLUDED.progress,
          formulas = EXCLUDED.formulas,
+         mocks = COALESCE($4::jsonb, app_state.mocks),
+         exams = COALESCE($5::jsonb, app_state.exams),
          updated_at = NOW()`,
-      ['default', JSON.stringify(progress), JSON.stringify(formulas)]
+      [
+        'default',
+        JSON.stringify(progress),
+        JSON.stringify(formulas),
+        mocks ? JSON.stringify(mocks) : null,
+        exams ? JSON.stringify(exams) : null,
+      ]
     );
     res.json({ ok: true });
   } catch (error) {
@@ -90,15 +103,19 @@ async function start() {
         id TEXT PRIMARY KEY,
         progress JSONB,
         formulas JSONB,
+        mocks JSONB DEFAULT '[]'::jsonb,
+        exams JSONB DEFAULT '[]'::jsonb,
         updated_at TIMESTAMP DEFAULT NOW()
       )
     `);
+    await pool.query(`ALTER TABLE app_state ADD COLUMN IF NOT EXISTS mocks JSONB DEFAULT '[]'::jsonb`);
+    await pool.query(`ALTER TABLE app_state ADD COLUMN IF NOT EXISTS exams JSONB DEFAULT '[]'::jsonb`);
     console.log('Neon app_state table is ready.');
   }
   app.listen(PORT, '0.0.0.0', () => console.log(`Syllabus Tracker listening on port ${PORT}`));
 }
 
 start().catch((error) => {
-  console.error('Startup failed:', error);
+  console.error('Startup failed:', error.message);
   process.exit(1);
 });
